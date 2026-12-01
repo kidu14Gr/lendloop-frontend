@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "title": "LendLoop — Borrow from your neighbors",
+    "description": "Rent tools and share everyday items with the people next door."
+  },
+  "nav": {
+    "rentals": "Rentals",
+    "share": "Neighbor Share",
+    "messages": "Messages",
+    "loans": "My loans",
+    "notifications": "Notifications",
+    "profile": "Profile",
+    "admin": "Admin",
+    "signIn": "Sign in",
+    "signUp": "Join your neighborhood",
+    "signOut": "Sign out"
+  },
+  "language": {
+    "label": "Language",
+    "switchTo": "አማርኛ"
+  },
+  "theme": {
+    "toggle": "Switch theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "landing": {
+    "headline": "Borrow it from a neighbor.",
+    "subheadline": "Rent tools and share everyday things with the people next door.",
+    "cta": "Get started"
+  },
+  "app": {
+    "rentals": {
+      "title": "Rentals",
+      "subtitle": "Tools and gear your neighbors lend — free or for a small fee."
+    },
+    "share": {
+      "title": "Neighbor Share",
+      "subtitle": "Need a big pot or a few chairs? Ask the neighborhood."
+    },
+    "onboarding": {
+      "title": "Join your neighborhood",
+      "subtitle": "Find your community and request to join."
+    },
+    "comingSoon": "This page is being built."
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "back": "Back"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you were looking for doesn't exist.",
+    "home": "Go home"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "title": "LendLoop — ከጎረቤትዎ ይዋሱ",
+    "description": "መሳሪያዎችን ይከራዩ፤ የዕለት ተዕለት ዕቃዎችን ከጎረቤቶችዎ ጋር ይጋሩ።"
+  },
+  "nav": {
+    "rentals": "ኪራይ",
+    "share": "የጎረቤት መጋራት",
+    "messages": "መልዕክቶች",
+    "loans": "ውሰቶቼ",
+    "notifications": "ማሳወቂያዎች",
+    "profile": "መገለጫ",
+    "admin": "አስተዳደር",
+    "signIn": "ይግቡ",
+    "signUp": "ሰፈርዎን ይቀላቀሉ",
+    "signOut": "ይውጡ"
+  },
+  "language": {
+    "label": "ቋንቋ",
+    "switchTo": "English"
+  },
+  "theme": {
+    "toggle": "ገጽታ ይቀይሩ",
+    "light": "ብሩህ",
+    "dark": "ጨለማ",
+    "system": "እንደ መሣሪያው"
+  },
+  "landing": {
+    "headline": "ከጎረቤትዎ ይዋሱ።",
+    "subheadline": "መሳሪያዎችን ይከራዩ፤ የዕለት ተዕለት ዕቃዎችን ከጎረቤቶችዎ ጋር ይጋሩ።",
+    "cta": "ይጀምሩ"
+  },
+  "app": {
+    "rentals": {
+      "title": "ኪራይ",
+      "subtitle": "ጎረቤቶችዎ የሚያውሱት መሳሪያና ዕቃ — በነጻ ወይም በትንሽ ክፍያ።"
+    },
+    "share": {
+      "title": "የጎረቤት መጋራት",
+      "subtitle": "ትልቅ ድስት ወይም ጥቂት ወንበሮች ይፈልጋሉ? ሰፈሩን ይጠይቁ።"
+    },
+    "onboarding": {
+      "title": "ሰፈርዎን ይቀላቀሉ",
+      "subtitle": "ማህበረሰብዎን ያግኙና ለመቀላቀል ይጠይቁ።"
+    },
+    "comingSoon": "ይህ ገጽ እየተሠራ ነው።"
+  },
+  "common": {
+    "loading": "በመጫን ላይ…",
+    "retry": "እንደገና ይሞክሩ",
+    "back": "ተመለስ"
+  },
+  "notFound": {
+    "title": "ገጹ አልተገኘም",
+    "body": "የፈለጉት ገጽ የለም።",
+    "home": "ወደ መነሻ"
+  }
+}
