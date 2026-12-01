@@ -15,7 +15,10 @@ export function AppTabs() {
   const t = useTranslations('nav');
   const pathname = usePathname();
   return (
-    <nav className="flex items-center gap-1 rounded-full bg-muted p-1" aria-label="Main">
+    <nav
+      className="flex items-center gap-1 rounded-full bg-muted p-1"
+      aria-label="Main"
+    >
       {TABS.map(({ href, key, icon: Icon }) => {
         const active = pathname.startsWith(href);
         return (
@@ -25,7 +28,9 @@ export function AppTabs() {
             aria-current={active ? 'page' : undefined}
             className={cn(
               'flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
-              active ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
+              active
+                ? 'bg-background text-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground',
             )}
           >
             <Icon className="size-4" />

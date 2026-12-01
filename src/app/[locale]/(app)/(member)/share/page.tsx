@@ -6,7 +6,9 @@ export default function Page() {
   return (
     <>
       <PageHeading title={t('share.title')} subtitle={t('share.subtitle')} />
-      <p className="rounded-xl border border-dashed p-10 text-center text-muted-foreground">{t('comingSoon')}</p>
+      <p className="rounded-xl border border-dashed p-10 text-center text-muted-foreground">
+        {t('comingSoon')}
+      </p>
     </>
   );
 }

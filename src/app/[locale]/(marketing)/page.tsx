@@ -1,26 +1,39 @@
-import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
-import { use } from 'react';
+import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
-import { Button } from '@/components/ui/button';
-import { Link } from '@/i18n/navigation';
+import { Faq } from '@/features/landing/components/faq';
+import { FinalCta } from '@/features/landing/components/final-cta';
+import { Hero } from '@/features/landing/components/hero';
+import { HowItWorks } from '@/features/landing/components/how-it-works';
+import { ItemsMarquee } from '@/features/landing/components/items-marquee';
+import { LandingNav } from '@/features/landing/components/landing-nav';
+import { Proverb } from '@/features/landing/components/proverb';
+import { TabsShowcase } from '@/features/landing/components/tabs-showcase';
+import { TrustGrid } from '@/features/landing/components/trust-grid';
 
-/** Public landing page. Phase 2 turns this into the full animated experience. */
-export default function LandingPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = use(params);
+export default async function LandingPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
   setRequestLocale(locale);
-  const t = useTranslations('landing');
-
   return (
     <>
-      <SiteHeader />
-      <main className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-6 py-28 text-center">
-        <h1 className="text-5xl font-bold tracking-tight text-balance sm:text-6xl">{t('headline')}</h1>
-        <p className="max-w-xl text-lg text-pretty text-muted-foreground">{t('subheadline')}</p>
-        <Button asChild size="lg">
-          <Link href="/rentals">{t('cta')}</Link>
-        </Button>
+      <SiteHeader>
+        <LandingNav />
+      </SiteHeader>
+      <main className="overflow-x-clip">
+        <Hero />
+        <TabsShowcase />
+        <HowItWorks />
+        <ItemsMarquee />
+        <TrustGrid />
+        <Proverb />
+        <Faq />
+        <FinalCta />
       </main>
+      <SiteFooter />
     </>
   );
 }

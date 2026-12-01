@@ -26,7 +26,11 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Params;
+}): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta' });
   return {
@@ -54,8 +58,31 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <ClerkProvider>
-      <html lang={locale} suppressHydrationWarning className={`${jakarta.variable} ${ethiopic.variable}`}>
+    <ClerkProvider
+      appearance={{
+        // Clerk's components follow our theme tokens (light and dark).
+        variables: {
+          colorPrimary: 'var(--primary)',
+          colorPrimaryForeground: 'var(--primary-foreground)',
+          colorBackground: 'var(--card)',
+          colorForeground: 'var(--foreground)',
+          colorMutedForeground: 'var(--muted-foreground)',
+          colorMuted: 'var(--muted)',
+          colorInput: 'var(--background)',
+          colorInputForeground: 'var(--foreground)',
+          colorBorder: 'var(--border)',
+          colorRing: 'var(--ring)',
+          colorDanger: 'var(--destructive)',
+          fontFamily: 'var(--font-jakarta), var(--font-ethiopic), sans-serif',
+          borderRadius: '0.75rem',
+        },
+      }}
+    >
+      <html
+        lang={locale}
+        suppressHydrationWarning
+        className={`${jakarta.variable} ${ethiopic.variable}`}
+      >
         <body className="min-h-dvh font-sans">
           <NextIntlClientProvider>
             <AppProviders>{children}</AppProviders>

@@ -17,20 +17,20 @@ npm run dev                     # http://localhost:3001
 
 ## Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Dev server on port 3001 |
-| `npm run build` / `npm start` | Production build / serve |
-| `npm run lint` | ESLint (Next.js rules) |
-| `npm run typecheck` | TypeScript |
-| `npm run format` | Prettier (sorts Tailwind classes) |
-| `npm run api:types` | Regenerate API types from the backend's OpenAPI document (backend must be running) |
-| `npm run verify` | Everything CI runs |
+| Command                       | Purpose                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------- |
+| `npm run dev`                 | Dev server on port 3001                                                            |
+| `npm run build` / `npm start` | Production build / serve                                                           |
+| `npm run lint`                | ESLint (Next.js rules)                                                             |
+| `npm run typecheck`           | TypeScript                                                                         |
+| `npm run format`              | Prettier (sorts Tailwind classes)                                                  |
+| `npm run api:types`           | Regenerate API types from the backend's OpenAPI document (backend must be running) |
+| `npm run verify`              | Everything CI runs                                                                 |
 
 ## Project status
 
 1. ✅ Setup: structure, tooling, i18n, auth, API client, layout skeleton
-2. Design system, animated landing page, sign-in, onboarding
+2. ✅ Design system, animated landing page, sign-in, onboarding
 3. Member experience: Rentals, Neighbor Share, chat, notifications, profile
 4. Admin dashboards and finalization
 

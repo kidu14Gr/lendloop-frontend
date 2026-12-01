@@ -22,10 +22,18 @@ export function LanguageToggle() {
       size="sm"
       aria-label={t('label')}
       disabled={pending}
-      onClick={() => startTransition(() => router.replace(pathname, { locale: next }))}
+      onClick={() =>
+        startTransition(() => router.replace(pathname, { locale: next }))
+      }
     >
       <Languages />
-      <span lang={next}>{t('switchTo')}</span>
+      {/* Short label on small phones, full name from sm up. */}
+      <span lang={next} className="sm:hidden">
+        {next === 'am' ? 'አማ' : 'EN'}
+      </span>
+      <span lang={next} className="hidden sm:inline">
+        {t('switchTo')}
+      </span>
     </Button>
   );
 }

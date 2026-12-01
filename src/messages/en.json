@@ -26,9 +26,174 @@
     "system": "System"
   },
   "landing": {
+    "nav": {
+      "how": "How it works",
+      "trust": "Trust",
+      "faq": "FAQ"
+    },
+    "eyebrow": "Made for Ethiopian neighborhoods",
     "headline": "Borrow it from a neighbor.",
-    "subheadline": "Rent tools and share everyday things with the people next door.",
-    "cta": "Get started"
+    "highlight": ["neighbor."],
+    "subheadline": "Rent a drill for the weekend, borrow a big pot for the holidays, or lend your chairs for a celebration — all with the people next door.",
+    "cta": "Join your neighborhood",
+    "ctaSecondary": "See how it works",
+    "trustLine": ["Verified neighbors", "English & አማርኛ", "Free to share"],
+    "items": {
+      "drill": "Drill",
+      "tent": "Event tent",
+      "pot": "Big pot",
+      "coffee": "Jebena",
+      "chairs": "Chairs",
+      "bike": "Bicycle",
+      "camera": "Camera",
+      "shovel": "Shovel",
+      "projector": "Projector",
+      "baby": "Stroller"
+    },
+    "tabs": {
+      "eyebrow": "Two ways to share",
+      "title": "One neighborhood. Two ways to help each other.",
+      "rentals": {
+        "title": "Rentals",
+        "body": "Tools and gear your neighbors lend — free, or for a small fee they set.",
+        "points": [
+          "Price shown before you ask",
+          "Request → approve → pick up → return",
+          "No double-booking, ever"
+        ],
+        "cta": "Browse rentals",
+        "mock": {
+          "title": "Electric drill",
+          "price": "300 ETB / day",
+          "status": "Available this weekend",
+          "owner": "Almaz · Bole"
+        }
+      },
+      "share": {
+        "title": "Neighbor Share",
+        "body": "The everyday give-and-take of a good neighborhood — a pot, a jebena, a few chairs.",
+        "points": [
+          "Post what you need or can lend",
+          "Chat and arrange in minutes",
+          "Always free"
+        ],
+        "cta": "Open Neighbor Share",
+        "mock": {
+          "ask": "Anyone have a big pot for Saturday? 🙏",
+          "reply": "I do! Come by after 5.",
+          "name": "Dawit"
+        }
+      }
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "From “I need one” to “thank you” in four steps.",
+      "steps": [
+        {
+          "title": "Join your neighborhood",
+          "body": "Request to join and a neighborhood admin approves you — so everyone here is a real neighbor."
+        },
+        {
+          "title": "Find it or ask for it",
+          "body": "Browse what’s available nearby, or post what you need on Neighbor Share."
+        },
+        {
+          "title": "Agree and pick up",
+          "body": "Settle dates and pickup in the chat. Prices and deposits are clear up front."
+        },
+        {
+          "title": "Return and rate",
+          "body": "Give it back, leave a review, and build trust on your street."
+        }
+      ]
+    },
+    "marquee": {
+      "title": "Everything your street already owns",
+      "items": [
+        "Drill",
+        "Ladder",
+        "Generator",
+        "Event tent",
+        "Plastic chairs",
+        "Big cooking pot",
+        "Jebena",
+        "Electric mitad",
+        "Projector",
+        "Stroller",
+        "Bicycle",
+        "Pressure washer",
+        "Sound system",
+        "Folding tables"
+      ]
+    },
+    "trust": {
+      "eyebrow": "Built on trust",
+      "title": "Lending feels easy when you know who’s next door.",
+      "items": [
+        {
+          "title": "Verified neighbors",
+          "body": "Every member is approved by a neighborhood admin."
+        },
+        {
+          "title": "Ratings both ways",
+          "body": "Borrowers and lenders review each other after every return."
+        },
+        {
+          "title": "Private chat",
+          "body": "Talk directly to arrange pickup — only the two of you can read it."
+        },
+        {
+          "title": "Clear prices",
+          "body": "See the total and any deposit before you request."
+        },
+        {
+          "title": "Moderation",
+          "body": "Report problems; moderators help resolve disputes fairly."
+        },
+        {
+          "title": "Your language",
+          "body": "Use LendLoop in English or Amharic — switch anytime."
+        }
+      ]
+    },
+    "proverb": {
+      "text": "ቅርብ ጎረቤት ከሩቅ ዘመድ ይሻላል",
+      "translation": "“A neighbor nearby is better than a relative far away.”",
+      "source": "Ethiopian proverb"
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "Good to know",
+      "items": [
+        {
+          "q": "Is LendLoop free?",
+          "a": "Neighbor Share is always free. On Rentals, each owner chooses: free, or a small fee per hour, day or week — always shown before you request."
+        },
+        {
+          "q": "How do payments work?",
+          "a": "For now you pay the owner directly, in cash or by mobile money, and they record it in the app. Online payments are coming later."
+        },
+        {
+          "q": "Who can join my neighborhood?",
+          "a": "People who live there. A neighborhood admin checks each request before approving it."
+        },
+        {
+          "q": "What if something gets damaged?",
+          "a": "Report a problem from the loan page. Moderators help both sides reach a fair solution."
+        },
+        {
+          "q": "Which languages can I use?",
+          "a": "English and Amharic. Switch anytime from the top of the page."
+        }
+      ]
+    },
+    "final": {
+      "title": "Your neighbors are ready to lend a hand.",
+      "body": "Join your neighborhood and borrow what you need today.",
+      "cta": "Join your neighborhood"
+    },
+    "scrollHint": "Scroll",
+    "openApp": "Open LendLoop"
   },
   "app": {
     "rentals": {
@@ -54,5 +219,74 @@
     "title": "Page not found",
     "body": "The page you were looking for doesn't exist.",
     "home": "Go home"
+  },
+  "footer": {
+    "tagline": "Borrow from your neighbors. Lend a hand.",
+    "product": "Product",
+    "account": "Account",
+    "rights": "© {year} LendLoop. Made with care in Addis Ababa."
+  },
+  "auth": {
+    "panelTitle": "Your street is full of things to borrow.",
+    "panelBody": "Join LendLoop to rent, share and chat with verified neighbors.",
+    "note": "Sign-in screens are in English for now."
+  },
+  "onboarding": {
+    "title": "Join your neighborhood",
+    "subtitle": "Choose your community and tell the admins where you live. They’ll review your request.",
+    "communities": "Communities",
+    "members": "{count, plural, =0 {No members yet} one {# member} other {# members}}",
+    "inviteOnly": "Invite only",
+    "empty": "No communities are open yet. Please check back soon.",
+    "form": {
+      "title": "Request to join {name}",
+      "address": "Your address in the neighborhood",
+      "addressHint": "Only the neighborhood admins can see this.",
+      "addressPlaceholder": "e.g. Bole, near the Edna Mall, house 12",
+      "note": "Note to the admins",
+      "notePlaceholder": "Anything that helps them recognize you",
+      "inviteCode": "Invite code",
+      "inviteHint": "This community needs an invite code from an admin.",
+      "optional": "(optional)",
+      "submit": "Send request",
+      "change": "Choose another community"
+    },
+    "pending": {
+      "title": "Request sent!",
+      "body": "The admins of {name} will review your request soon. We’ll notify you as soon as you’re in.",
+      "submitted": "Sent {date}",
+      "withdraw": "Withdraw request",
+      "checking": "We check automatically — no need to refresh."
+    },
+    "rejected": {
+      "title": "Your request wasn’t approved",
+      "body": "The admins of {name} didn’t approve this request.",
+      "reason": "Reason: {reason}",
+      "again": "Send a new request"
+    },
+    "suspended": {
+      "title": "Your membership is suspended",
+      "body": "Please contact the admins of {name}."
+    },
+    "welcome": "Welcome to {name}!"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Can’t reach LendLoop. Check your connection.",
+    "VALIDATION_FAILED": "Please check the highlighted fields.",
+    "UNAUTHORIZED": "Please sign in again.",
+    "FORBIDDEN": "You don’t have permission to do that.",
+    "NOT_FOUND": "We couldn’t find that.",
+    "ACCOUNT_SUSPENDED": "Your account is suspended.",
+    "ACCOUNT_BANNED": "Your account has been banned.",
+    "ACCOUNT_DELETED": "This account was deleted.",
+    "IDENTITY_PROVIDER_UNAVAILABLE": "We couldn’t set up your account just now. Please retry in a moment.",
+    "NOT_COMMUNITY_MEMBER": "You need to be an active member of this community.",
+    "COMMUNITY_INACTIVE": "This community isn’t accepting new members right now.",
+    "INVITE_CODE_REQUIRED": "This community needs an invite code.",
+    "INVITE_CODE_INVALID": "That invite code is invalid, expired or used up.",
+    "ALREADY_MEMBER": "You’re already a member.",
+    "MEMBERSHIP_PENDING": "Your request is already waiting for review.",
+    "MEMBERSHIP_SUSPENDED": "Your membership is suspended."
   }
 }

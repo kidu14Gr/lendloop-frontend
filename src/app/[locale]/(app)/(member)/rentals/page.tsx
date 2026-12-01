@@ -5,8 +5,13 @@ export default function Page() {
   const t = useTranslations('app');
   return (
     <>
-      <PageHeading title={t('rentals.title')} subtitle={t('rentals.subtitle')} />
-      <p className="rounded-xl border border-dashed p-10 text-center text-muted-foreground">{t('comingSoon')}</p>
+      <PageHeading
+        title={t('rentals.title')}
+        subtitle={t('rentals.subtitle')}
+      />
+      <p className="rounded-xl border border-dashed p-10 text-center text-muted-foreground">
+        {t('comingSoon')}
+      </p>
     </>
   );
 }

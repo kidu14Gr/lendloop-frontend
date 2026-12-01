@@ -13,9 +13,8 @@ export function createApiClient(options: {
   getToken: () => Promise<string | null>;
   locale: string;
 }): ApiClient {
-  const client = createClient<paths>({
-    baseUrl: `${env.NEXT_PUBLIC_API_URL}/api/v1`,
-  });
+  // Generated paths already include `/api/v1/...`.
+  const client = createClient<paths>({ baseUrl: env.NEXT_PUBLIC_API_URL });
   client.use({
     async onRequest({ request }) {
       const token = await options.getToken();
