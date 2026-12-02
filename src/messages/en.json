@@ -233,7 +233,74 @@
   "auth": {
     "panelTitle": "Your street is full of things to borrow.",
     "panelBody": "Join LendLoop to rent, share and chat with verified neighbors.",
-    "note": "Sign-in screens are in English for now."
+    "imageAlt": "Two Ethiopian mothers handing a jebena from one doorstep to another",
+    "panelQuote": "“A near neighbor is better than a distant relative.” Borrow, lend and share with the people next door.",
+    "methodLabel": "Sign in with",
+    "email": "Email",
+    "phone": "Phone number",
+    "passwordLabel": "Password",
+    "or": "or",
+    "googleUnavailable": "Google sign-in is unavailable right now.",
+    "password": {
+      "show": "Show password",
+      "hide": "Hide password",
+      "minLength": "At least 8 characters",
+      "strength": {
+        "0": "",
+        "1": "Too weak",
+        "2": "Okay",
+        "3": "Good",
+        "4": "Strong"
+      }
+    },
+    "signIn": {
+      "metaTitle": "Sign in",
+      "title": "Welcome back",
+      "noAccount": "New to LendLoop?",
+      "createOne": "Create an account",
+      "forgot": "Forgot password?",
+      "submit": "Sign in"
+    },
+    "signUp": {
+      "metaTitle": "Create account",
+      "title": "Join your neighbors",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "name": "Your name",
+      "namePlaceholder": "e.g. Almaz Tesfaye",
+      "phoneHint": "We’ll text you a 6-digit code.",
+      "submit": "Create account",
+      "privacy": "We only use your email or phone to verify you and send loan updates. Never shared."
+    },
+    "verify": {
+      "metaTitle": "Verify",
+      "title": "Enter your code",
+      "sentEmail": "We sent a 6-digit code to",
+      "sentSms": "We texted a 6-digit code to",
+      "codeLabel": "Verification code",
+      "submit": "Verify and continue",
+      "noCode": "Didn’t get it?",
+      "resend": "Send a new code",
+      "resendIn": "Resend in {seconds}s",
+      "resent": "A new code is on its way.",
+      "expires": "Codes expire after 10 minutes.",
+      "missingTitle": "This link is incomplete",
+      "missingBody": "Start again and we’ll send you a fresh code.",
+      "startOver": "Start over"
+    },
+    "forgot": {
+      "metaTitle": "Reset password",
+      "title": "Forgot your password?",
+      "subtitle": "Enter the email or phone on your account and we’ll send a code.",
+      "send": "Send reset code",
+      "back": "Back to sign in",
+      "resetTitle": "Choose a new password",
+      "sentTo": "If an account exists, a code was sent to",
+      "ifExists": "Enter it below.",
+      "codeLabel": "Reset code",
+      "newPassword": "New password",
+      "reset": "Reset and sign in"
+    }
   },
   "onboarding": {
     "title": "Join your neighborhood",
@@ -284,7 +351,6 @@
     "ACCOUNT_SUSPENDED": "Your account is suspended.",
     "ACCOUNT_BANNED": "Your account has been banned.",
     "ACCOUNT_DELETED": "This account was deleted.",
-    "IDENTITY_PROVIDER_UNAVAILABLE": "We couldn’t set up your account just now. Please retry in a moment.",
     "NOT_COMMUNITY_MEMBER": "You need to be an active member of this community.",
     "COMMUNITY_INACTIVE": "This community isn’t accepting new members right now.",
     "INVITE_CODE_REQUIRED": "This community needs an invite code.",
@@ -310,7 +376,17 @@
     "SHARE_POST_CLOSED": "This post is closed.",
     "SHARE_OWN_POST": "You can't respond to your own post.",
     "SHARE_ALREADY_RESPONDED": "You already responded to this post.",
-    "SHARE_RESPONSE_INVALID_TRANSITION": "That isn't possible right now."
+    "SHARE_RESPONSE_INVALID_TRANSITION": "That isn't possible right now.",
+    "ACCOUNT_EXISTS": "An account with that email or phone already exists. Try signing in.",
+    "INVALID_CREDENTIALS": "That email/phone and password don’t match.",
+    "ACCOUNT_NOT_VERIFIED": "Please verify your account first.",
+    "VERIFICATION_INVALID": "That code is wrong or has expired.",
+    "TOO_MANY_ATTEMPTS": "Too many attempts. Try again in {retryAfterSeconds} seconds.",
+    "PASSWORD_TOO_WEAK": "That password is too easy to guess. Try a longer, less common one.",
+    "CURRENT_PASSWORD_INVALID": "Your current password is incorrect.",
+    "SESSION_EXPIRED": "Your session ended. Please sign in again.",
+    "GOOGLE_SIGN_IN_DISABLED": "Google sign-in isn’t available.",
+    "GOOGLE_TOKEN_INVALID": "Google sign-in failed. Please try again."
   },
   "pricing": {
     "free": "Free",
@@ -632,5 +708,18 @@
     "email": "Email notifications",
     "emailHint": "Requests, approvals and reminders by email.",
     "signOut": "Sign out"
+  },
+  "security": {
+    "title": "Sign-in & security",
+    "change": "Change password",
+    "set": "Set a password",
+    "current": "Current password",
+    "new": "New password",
+    "save": "Save password",
+    "changed": "Password updated. Other devices were signed out.",
+    "devices": "Signed-in devices",
+    "signOutOthers": "Sign out other devices",
+    "revoked": "{count, plural, =0 {No other devices} one {Signed out # device} other {Signed out # devices}}",
+    "thisDevice": "This device"
   }
 }

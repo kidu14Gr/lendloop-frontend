@@ -1,9 +1,9 @@
 'use client';
 
-import { useAuth } from '@clerk/nextjs';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
+import { useAuth } from '../auth/auth-provider';
 import { env } from '../env';
 import { openEventStream } from './event-stream';
 
@@ -20,14 +20,15 @@ interface NotificationEvent {
  * affected data when something happens (new message, notification…).
  */
 export function RealtimeProvider() {
-  const { getToken, isSignedIn } = useAuth();
+  const { getToken, status } = useAuth();
+  const isSignedIn = status === 'signedIn';
   const queryClient = useQueryClient();
 
   useEffect(() => {
     if (!isSignedIn) return;
     return openEventStream({
       url: `${env.NEXT_PUBLIC_API_URL}/api/v1/events`,
-      getToken: () => getToken(),
+      getToken,
       onEvent: ({ type, data }) => {
         switch (type) {
           case 'message.created':

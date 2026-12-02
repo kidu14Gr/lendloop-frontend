@@ -1,6 +1,5 @@
 'use client';
 
-import { UserButton } from '@clerk/nextjs';
 import {
   Bell,
   HandHeart,
@@ -14,6 +13,7 @@ import { useUnreadMessages } from '@/features/chat/hooks';
 import { useUnreadNotifications } from '@/features/notifications/hooks';
 import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
+import { AccountMenu } from './account-menu';
 import { CountBadge } from './count-badge';
 
 /** Icon links on the right of the header (desktop). */
@@ -64,15 +64,7 @@ export function MemberHeaderActions() {
         <CountBadge count={notifications} />
       </Link>
       <div className="ml-1 hidden md:block">
-        <UserButton>
-          <UserButton.MenuItems>
-            <UserButton.Link
-              label={t('profile')}
-              labelIcon={<UserRound className="size-4" />}
-              href="/profile"
-            />
-          </UserButton.MenuItems>
-        </UserButton>
+        <AccountMenu />
       </div>
     </div>
   );

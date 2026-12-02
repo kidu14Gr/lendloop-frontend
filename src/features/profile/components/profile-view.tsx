@@ -1,6 +1,5 @@
 'use client';
 
-import { SignOutButton } from '@clerk/nextjs';
 import { LogOut, Star } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -15,8 +14,10 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Spinner } from '@/components/ui/spinner';
 import { useCurrentCommunity } from '@/features/communities/use-current-community';
 import { usePathname, useRouter } from '@/i18n/navigation';
+import { useAuth } from '@/lib/auth/auth-provider';
 import { useErrorMessage } from '@/lib/api/use-error-message';
 import { useRatingSummary, useUpdateMe } from '../hooks';
+import { SecuritySection } from './security-section';
 
 export function ProfileView() {
   const t = useTranslations('profile');
@@ -25,6 +26,7 @@ export function ProfileView() {
   const pathname = usePathname();
   const { me, community, role, isPending } = useCurrentCommunity();
   const update = useUpdateMe();
+  const { signOut } = useAuth();
   const rating = useRatingSummary(me?.id);
   if (isPending || !me)
     return <Skeleton className="mx-auto h-96 max-w-2xl rounded-3xl" />;
@@ -105,12 +107,16 @@ export function ProfileView() {
         </label>
       </section>
 
-      <SignOutButton>
-        <Button variant="outline" className="w-full text-destructive">
-          <LogOut />
-          {t('signOut')}
-        </Button>
-      </SignOutButton>
+      <SecuritySection hasPassword={me.hasPassword} />
+
+      <Button
+        variant="outline"
+        className="w-full text-destructive"
+        onClick={() => void signOut().then(() => router.replace('/'))}
+      >
+        <LogOut />
+        {t('signOut')}
+      </Button>
     </div>
   );
 }

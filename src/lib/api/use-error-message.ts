@@ -8,7 +8,13 @@ export function useErrorMessage() {
   const t = useTranslations('errors');
   return (error: unknown): string => {
     if (error instanceof ApiError) {
-      return t.has(error.code as never) ? t(error.code as never) : t('generic');
+      if (!t.has(error.code as never)) return t('generic');
+      const values = Object.fromEntries(
+        Object.entries(error.params ?? {}).filter(
+          ([, v]) => typeof v === 'string' || typeof v === 'number',
+        ),
+      ) as Record<string, string | number>;
+      return t(error.code as never, values as never);
     }
     if (error instanceof TypeError) return t('network');
     return t('generic');

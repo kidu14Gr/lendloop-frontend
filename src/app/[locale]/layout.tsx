@@ -1,4 +1,3 @@
-import { ClerkProvider } from '@clerk/nextjs';
 import type { Metadata, Viewport } from 'next';
 import { Noto_Sans_Ethiopic, Plus_Jakarta_Sans } from 'next/font/google';
 import { notFound } from 'next/navigation';
@@ -6,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { AppProviders } from '@/components/providers/app-providers';
 import { routing } from '@/i18n/routing';
+import { hasSession } from '@/lib/auth/server';
 import '../globals.css';
 
 const jakarta = Plus_Jakarta_Sans({
@@ -56,39 +56,19 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const signedIn = await hasSession();
 
   return (
-    <ClerkProvider
-      appearance={{
-        // Clerk's components follow our theme tokens (light and dark).
-        variables: {
-          colorPrimary: 'var(--primary)',
-          colorPrimaryForeground: 'var(--primary-foreground)',
-          colorBackground: 'var(--card)',
-          colorForeground: 'var(--foreground)',
-          colorMutedForeground: 'var(--muted-foreground)',
-          colorMuted: 'var(--muted)',
-          colorInput: 'var(--background)',
-          colorInputForeground: 'var(--foreground)',
-          colorBorder: 'var(--border)',
-          colorRing: 'var(--ring)',
-          colorDanger: 'var(--destructive)',
-          fontFamily: 'var(--font-jakarta), var(--font-ethiopic), sans-serif',
-          borderRadius: '0.75rem',
-        },
-      }}
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={`${jakarta.variable} ${ethiopic.variable}`}
     >
-      <html
-        lang={locale}
-        suppressHydrationWarning
-        className={`${jakarta.variable} ${ethiopic.variable}`}
-      >
-        <body className="min-h-dvh font-sans">
-          <NextIntlClientProvider>
-            <AppProviders>{children}</AppProviders>
-          </NextIntlClientProvider>
-        </body>
-      </html>
-    </ClerkProvider>
+      <body className="min-h-dvh font-sans">
+        <NextIntlClientProvider>
+          <AppProviders initialSignedIn={signedIn}>{children}</AppProviders>
+        </NextIntlClientProvider>
+      </body>
+    </html>
   );
 }

@@ -87,6 +87,7 @@
   --animate-marquee: marquee 40s linear infinite;
   --animate-orbit: orbit 60s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
+  --animate-kenburns: kenburns 26s ease-in-out infinite alternate;
 
   @keyframes marquee {
     to {
@@ -96,6 +97,26 @@
   @keyframes orbit {
     to {
       transform: rotate(360deg);
+    }
+  }
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-4px);
+    }
+    75% {
+      transform: translateX(4px);
+    }
+  }
+  @keyframes kenburns {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.08) translateY(-1%);
     }
   }
   @keyframes float {

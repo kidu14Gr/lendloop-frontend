@@ -1,4 +1,3 @@
-import { Show } from '@clerk/nextjs';
 import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { GlowBackground } from '@/components/brand/glow-background';
@@ -7,10 +6,12 @@ import { WordReveal } from '@/components/motion/word-reveal';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
+import { hasSession } from '@/lib/auth/server';
 import { Orbit } from './orbit';
 
 export async function Hero() {
   const t = await getTranslations('landing');
+  const signedIn = await hasSession();
   const highlight = t.raw('highlight') as string[];
   const trustLine = t.raw('trustLine') as string[];
 
@@ -39,22 +40,22 @@ export async function Hero() {
           </Reveal>
           <Reveal delay={0.5}>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <Show when="signed-out">
+              {!signedIn && (
                 <Button asChild size="lg" className="group w-full sm:w-auto">
                   <Link href="/sign-up">
                     {t('cta')}
                     <ArrowRight className="transition-transform group-hover:translate-x-1" />
                   </Link>
                 </Button>
-              </Show>
-              <Show when="signed-in">
+              )}
+              {signedIn && (
                 <Button asChild size="lg" className="group w-full sm:w-auto">
                   <Link href="/rentals">
                     {t('openApp')}
                     <ArrowRight className="transition-transform group-hover:translate-x-1" />
                   </Link>
                 </Button>
-              </Show>
+              )}
               <Button
                 asChild
                 size="lg"

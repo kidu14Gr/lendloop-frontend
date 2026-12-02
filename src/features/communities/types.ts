@@ -16,6 +16,9 @@ export interface Me {
   locale: 'en' | 'am';
   platformRole: 'USER' | 'SUPER_ADMIN';
   emailNotifications: boolean;
+  emailVerified: boolean;
+  phoneVerified: boolean;
+  hasPassword: boolean;
   permissions: string[];
   memberships: {
     community: { id: string; name: string; slug: string };

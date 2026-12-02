@@ -1,12 +1,13 @@
-import { Show } from '@clerk/nextjs';
 import { ArrowRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Reveal } from '@/components/motion/reveal';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
+import { hasSession } from '@/lib/auth/server';
 
 export async function FinalCta() {
   const t = await getTranslations('landing');
+  const signedIn = await hasSession();
   return (
     <section className="px-4 pb-20 sm:px-6 lg:pb-28">
       <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-primary px-6 py-14 text-center text-primary-foreground sm:px-12 sm:py-20">
@@ -25,7 +26,7 @@ export async function FinalCta() {
           {t('final.body')}
         </p>
         <div className="relative mt-8 flex justify-center">
-          <Show when="signed-out">
+          {!signedIn && (
             <Button
               asChild
               size="lg"
@@ -37,8 +38,8 @@ export async function FinalCta() {
                 <ArrowRight className="transition-transform group-hover:translate-x-1" />
               </Link>
             </Button>
-          </Show>
-          <Show when="signed-in">
+          )}
+          {signedIn && (
             <Button
               asChild
               size="lg"
@@ -50,7 +51,7 @@ export async function FinalCta() {
                 <ArrowRight className="transition-transform group-hover:translate-x-1" />
               </Link>
             </Button>
-          </Show>
+          )}
         </div>
       </Reveal>
     </section>

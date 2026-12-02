@@ -40,3 +40,50 @@ export function useRatingSummary(userId: string | undefined) {
       },
   });
 }
+
+export interface DeviceSession {
+  id: string;
+  userAgent: string | null;
+  ipAddress: string | null;
+  createdAt: string;
+  lastUsedAt: string;
+  current: boolean;
+}
+
+export function useSessions() {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['sessions'],
+    queryFn: async () =>
+      unwrap(
+        await api.GET('/api/v1/me/sessions'),
+      ) as unknown as DeviceSession[],
+  });
+}
+
+export function useRevokeOtherSessions() {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () =>
+      unwrap(
+        await api.POST('/api/v1/me/sessions/revoke-others'),
+      ) as unknown as { revoked: number },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['sessions'] }),
+  });
+}
+
+export function useChangePassword() {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: {
+      currentPassword?: string;
+      newPassword: string;
+    }) => unwrap(await api.POST('/api/v1/me/password', { body: input })),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['sessions'] });
+      void queryClient.invalidateQueries({ queryKey: ['me'] });
+    },
+  });
+}

@@ -233,7 +233,74 @@
   "auth": {
     "panelTitle": "መንገድዎ የሚዋሱ ነገሮች የሞሉበት ነው።",
     "panelBody": "ከተረጋገጡ ጎረቤቶች ጋር ለመከራየት፣ ለመጋራትና ለመነጋገር LendLoopን ይቀላቀሉ።",
-    "note": "የመግቢያ ገጾቹ ለጊዜው በእንግሊዝኛ ናቸው።"
+    "imageAlt": "ሁለት ኢትዮጵያውያን እናቶች ጀበና ከበር ወደ በር ሲቀባበሉ",
+    "panelQuote": "“ቅርብ ጎረቤት ከሩቅ ዘመድ ይሻላል።” ከአጠገብዎ ካሉ ሰዎች ጋር ይዋሱ፣ ያዋሱ፣ ያጋሩ።",
+    "methodLabel": "በዚህ ይግቡ",
+    "email": "ኢሜይል",
+    "phone": "ስልክ ቁጥር",
+    "passwordLabel": "የይለፍ ቃል",
+    "or": "ወይም",
+    "googleUnavailable": "በGoogle መግባት አሁን አይሰራም።",
+    "password": {
+      "show": "የይለፍ ቃል አሳይ",
+      "hide": "የይለፍ ቃል ደብቅ",
+      "minLength": "ቢያንስ 8 ፊደላት",
+      "strength": {
+        "0": "",
+        "1": "በጣም ደካማ",
+        "2": "መካከለኛ",
+        "3": "ጥሩ",
+        "4": "ጠንካራ"
+      }
+    },
+    "signIn": {
+      "metaTitle": "ግባ",
+      "title": "እንኳን ደህና መጡ",
+      "noAccount": "ለLendLoop አዲስ ነዎት?",
+      "createOne": "መለያ ይፍጠሩ",
+      "forgot": "የይለፍ ቃል ረሱ?",
+      "submit": "ግባ"
+    },
+    "signUp": {
+      "metaTitle": "መለያ ፍጠር",
+      "title": "ጎረቤቶችዎን ይቀላቀሉ",
+      "haveAccount": "መለያ አለዎት?",
+      "signIn": "ይግቡ",
+      "name": "ስምዎ",
+      "namePlaceholder": "ለምሳሌ አልማዝ ተስፋዬ",
+      "phoneHint": "ባለ 6 አሃዝ ኮድ በአጭር መልዕክት እንልካለን።",
+      "submit": "መለያ ፍጠር",
+      "privacy": "ኢሜይልዎን ወይም ስልክዎን እርስዎን ለማረጋገጥና የብድር መረጃ ለመላክ ብቻ እንጠቀማለን። ለማንም አይሰጥም።"
+    },
+    "verify": {
+      "metaTitle": "ማረጋገጫ",
+      "title": "ኮድዎን ያስገቡ",
+      "sentEmail": "ባለ 6 አሃዝ ኮድ ልከናል ወደ",
+      "sentSms": "ባለ 6 አሃዝ ኮድ በመልዕክት ልከናል ወደ",
+      "codeLabel": "የማረጋገጫ ኮድ",
+      "submit": "አረጋግጥና ቀጥል",
+      "noCode": "አልደረሰዎትም?",
+      "resend": "አዲስ ኮድ ላክ",
+      "resendIn": "በ{seconds} ሰከንድ እንደገና ይላኩ",
+      "resent": "አዲስ ኮድ እየተላከ ነው።",
+      "expires": "ኮዶች ከ10 ደቂቃ በኋላ ያበቃሉ።",
+      "missingTitle": "ይህ አገናኝ ያልተሟላ ነው",
+      "missingBody": "እንደገና ይጀምሩ፣ አዲስ ኮድ እንልካለን።",
+      "startOver": "እንደገና ጀምር"
+    },
+    "forgot": {
+      "metaTitle": "የይለፍ ቃል ዳግም አስጀምር",
+      "title": "የይለፍ ቃልዎን ረሱ?",
+      "subtitle": "በመለያዎ ያለውን ኢሜይል ወይም ስልክ ያስገቡ፤ ኮድ እንልካለን።",
+      "send": "ኮድ ላክ",
+      "back": "ወደ መግቢያ ተመለስ",
+      "resetTitle": "አዲስ የይለፍ ቃል ይምረጡ",
+      "sentTo": "መለያ ካለ ኮድ ተልኳል ወደ",
+      "ifExists": "ከታች ያስገቡት።",
+      "codeLabel": "የዳግም ማስጀመሪያ ኮድ",
+      "newPassword": "አዲስ የይለፍ ቃል",
+      "reset": "አስጀምርና ግባ"
+    }
   },
   "onboarding": {
     "title": "ሰፈርዎን ይቀላቀሉ",
@@ -284,7 +351,6 @@
     "ACCOUNT_SUSPENDED": "መለያዎ ታግዷል።",
     "ACCOUNT_BANNED": "መለያዎ ተከልክሏል።",
     "ACCOUNT_DELETED": "ይህ መለያ ተሰርዟል።",
-    "IDENTITY_PROVIDER_UNAVAILABLE": "መለያዎን አሁን ማዘጋጀት አልቻልንም። እባክዎ ትንሽ ቆይተው ይሞክሩ።",
     "NOT_COMMUNITY_MEMBER": "የዚህ ማህበረሰብ ንቁ አባል መሆን ያስፈልግዎታል።",
     "COMMUNITY_INACTIVE": "ይህ ማህበረሰብ አሁን አዳዲስ አባላትን አይቀበልም።",
     "INVITE_CODE_REQUIRED": "ይህ ማህበረሰብ የግብዣ ኮድ ይፈልጋል።",
@@ -310,7 +376,17 @@
     "SHARE_POST_CLOSED": "ይህ ልጥፍ ተዘግቷል።",
     "SHARE_OWN_POST": "ለራስዎ ልጥፍ ምላሽ መስጠት አይችሉም።",
     "SHARE_ALREADY_RESPONDED": "ለዚህ ልጥፍ አስቀድመው ምላሽ ሰጥተዋል።",
-    "SHARE_RESPONSE_INVALID_TRANSITION": "አሁን ያ አይቻልም።"
+    "SHARE_RESPONSE_INVALID_TRANSITION": "አሁን ያ አይቻልም።",
+    "ACCOUNT_EXISTS": "በዚህ ኢሜይል ወይም ስልክ መለያ አለ። ለመግባት ይሞክሩ።",
+    "INVALID_CREDENTIALS": "ኢሜይል/ስልኩና የይለፍ ቃሉ አይዛመዱም።",
+    "ACCOUNT_NOT_VERIFIED": "እባክዎ መጀመሪያ መለያዎን ያረጋግጡ።",
+    "VERIFICATION_INVALID": "ኮዱ ትክክል አይደለም ወይም ጊዜው አልፎበታል።",
+    "TOO_MANY_ATTEMPTS": "በጣም ብዙ ሙከራዎች። ከ{retryAfterSeconds} ሰከንድ በኋላ ይሞክሩ።",
+    "PASSWORD_TOO_WEAK": "ይህ የይለፍ ቃል በቀላሉ ይገመታል። ረዘም ያለና ያልተለመደ ይምረጡ።",
+    "CURRENT_PASSWORD_INVALID": "የአሁኑ የይለፍ ቃልዎ ትክክል አይደለም።",
+    "SESSION_EXPIRED": "ክፍለ ጊዜዎ አብቅቷል። እባክዎ እንደገና ይግቡ።",
+    "GOOGLE_SIGN_IN_DISABLED": "በGoogle መግባት አይገኝም።",
+    "GOOGLE_TOKEN_INVALID": "በGoogle መግባት አልተሳካም። እንደገና ይሞክሩ።"
   },
   "pricing": {
     "free": "ነጻ",
@@ -632,5 +708,18 @@
     "email": "የኢሜይል ማሳወቂያዎች",
     "emailHint": "ጥያቄዎች፣ ማጽደቆችና አስታዋሾች በኢሜይል።",
     "signOut": "ይውጡ"
+  },
+  "security": {
+    "title": "መግቢያና ደህንነት",
+    "change": "የይለፍ ቃል ቀይር",
+    "set": "የይለፍ ቃል አዘጋጅ",
+    "current": "የአሁኑ የይለፍ ቃል",
+    "new": "አዲስ የይለፍ ቃል",
+    "save": "የይለፍ ቃል አስቀምጥ",
+    "changed": "የይለፍ ቃል ተቀይሯል። ሌሎች መሣሪያዎች ወጥተዋል።",
+    "devices": "የገቡ መሣሪያዎች",
+    "signOutOthers": "ከሌሎች መሣሪያዎች ውጣ",
+    "revoked": "{count, plural, =0 {ሌላ መሣሪያ የለም} other {# መሣሪያ(ዎች) ወጥተዋል}}",
+    "thisDevice": "ይህ መሣሪያ"
   }
 }
