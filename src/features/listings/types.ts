@@ -1,5 +1,12 @@
 export type PricingPeriod = 'HOUR' | 'DAY' | 'WEEK';
-export type Pricing = { type: 'FREE' } | { type: 'PAID'; amountMinor: number; currency: string; period: PricingPeriod };
+export type Pricing =
+  | { type: 'FREE' }
+  | {
+      type: 'PAID';
+      amountMinor: number;
+      currency: string;
+      period: PricingPeriod;
+    };
 export type ItemCondition = 'NEW' | 'LIKE_NEW' | 'GOOD' | 'FAIR' | 'WORN';
 export type ListingStatus = 'DRAFT' | 'ACTIVE' | 'PAUSED' | 'ARCHIVED';
 
@@ -30,8 +37,19 @@ export interface ListingDetail extends ListingSummary {
   language: 'en' | 'am' | null;
   pickupNotes: string | null;
   catalogItemId: string | null;
-  photos: { id: string; url: string; width: number | null; height: number | null; sortOrder: number }[];
-  blockedPeriods: { id: string; startsAt: string; endsAt: string; reason: string | null }[];
+  photos: {
+    id: string;
+    url: string;
+    width: number | null;
+    height: number | null;
+    sortOrder: number;
+  }[];
+  blockedPeriods: {
+    id: string;
+    startsAt: string;
+    endsAt: string;
+    reason: string | null;
+  }[];
   updatedAt: string;
 }
 
@@ -51,7 +69,11 @@ export interface CatalogItem {
   categoryId: string;
   name: string;
   description: string | null;
-  suggestedPrice: { amountMinor: number; currency: string; period: PricingPeriod } | null;
+  suggestedPrice: {
+    amountMinor: number;
+    currency: string;
+    period: PricingPeriod;
+  } | null;
 }
 
 export interface Availability {
@@ -68,13 +90,33 @@ export interface ListingFilters {
 }
 
 const HOUR = 3_600_000;
-const PERIOD_MS: Record<PricingPeriod, number> = { HOUR, DAY: 24 * HOUR, WEEK: 168 * HOUR };
+const PERIOD_MS: Record<PricingPeriod, number> = {
+  HOUR,
+  DAY: 24 * HOUR,
+  WEEK: 168 * HOUR,
+};
 const GRACE_MS = 15 * 60_000;
 
 /** Same rule as the API: whole periods, 15-minute grace, at least one. */
-export function quote(pricing: Pricing, deposit: number | null, quantity: number, start: Date, end: Date) {
+export function quote(
+  pricing: Pricing,
+  deposit: number | null,
+  quantity: number,
+  start: Date,
+  end: Date,
+) {
   const depositTotal = deposit === null ? null : deposit * quantity;
-  if (pricing.type === 'FREE') return { units: null, totalMinor: 0, depositMinor: depositTotal };
-  const units = Math.max(1, Math.ceil((end.getTime() - start.getTime() - GRACE_MS) / PERIOD_MS[pricing.period]));
-  return { units, totalMinor: pricing.amountMinor * units * quantity, depositMinor: depositTotal };
+  if (pricing.type === 'FREE')
+    return { units: null, totalMinor: 0, depositMinor: depositTotal };
+  const units = Math.max(
+    1,
+    Math.ceil(
+      (end.getTime() - start.getTime() - GRACE_MS) / PERIOD_MS[pricing.period],
+    ),
+  );
+  return {
+    units,
+    totalMinor: pricing.amountMinor * units * quantity,
+    depositMinor: depositTotal,
+  };
 }

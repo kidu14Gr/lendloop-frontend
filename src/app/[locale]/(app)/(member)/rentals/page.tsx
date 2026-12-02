@@ -1,17 +1,5 @@
-import { useTranslations } from 'next-intl';
-import { PageHeading } from '@/components/common/page-heading';
+import { RentalsBrowser } from '@/features/listings/components/rentals-browser';
 
-export default function Page() {
-  const t = useTranslations('app');
-  return (
-    <>
-      <PageHeading
-        title={t('rentals.title')}
-        subtitle={t('rentals.subtitle')}
-      />
-      <p className="rounded-xl border border-dashed p-10 text-center text-muted-foreground">
-        {t('comingSoon')}
-      </p>
-    </>
-  );
+export default function RentalsPage() {
+  return <RentalsBrowser />;
 }

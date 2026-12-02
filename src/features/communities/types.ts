@@ -12,6 +12,7 @@ export interface Me {
   phone: string | null;
   displayName: string;
   avatarUrl: string | null;
+  bio: string | null;
   locale: 'en' | 'am';
   platformRole: 'USER' | 'SUPER_ADMIN';
   emailNotifications: boolean;

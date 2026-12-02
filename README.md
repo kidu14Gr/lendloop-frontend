@@ -27,11 +27,13 @@ npm run dev                     # http://localhost:3001
 | `npm run api:types`           | Regenerate API types from the backend's OpenAPI document (backend must be running) |
 | `npm run verify`              | Everything CI runs                                                                 |
 
+**Previewing screens without signing in (development only):** open `/dev/preview/<screen>` (`rentals`, `listing`, `listing-new`, `loans`, `loan`, `share`, `share-post`, `inbox`, `conversation`, `notifications`, `profile`; add `/am` in front for Amharic). These are the real components rendered with sample data, handy for checking layouts at phone width and in dark mode. The route returns 404 in production.
+
 ## Project status
 
 1. ✅ Setup: structure, tooling, i18n, auth, API client, layout skeleton
 2. ✅ Design system, animated landing page, sign-in, onboarding
-3. Member experience: Rentals, Neighbor Share, chat, notifications, profile
+3. ✅ Member experience: Rentals, Neighbor Share, chat, notifications, profile
 4. Admin dashboards and finalization
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

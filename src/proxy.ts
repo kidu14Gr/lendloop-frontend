@@ -33,5 +33,5 @@ export default clerkMiddleware(async (auth, request) => {
 
 export const config = {
   // Skip Next internals and static files.
-  matcher: ['/((?!_next|_vercel|.*\\..*).*)'],
+  matcher: ['/((?!_next|_vercel|sw\\.js|.*\\..*).*)'],
 };
