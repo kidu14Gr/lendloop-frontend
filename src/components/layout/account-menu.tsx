@@ -1,6 +1,12 @@
 'use client';
 
-import { Handshake, LogOut, UserRound } from 'lucide-react';
+import {
+  Building2,
+  Handshake,
+  LogOut,
+  ShieldCheck,
+  UserRound,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -11,6 +17,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { adminOptions } from '@/features/admin/admin-community';
+import { useMe } from '@/features/communities/hooks';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useAuth } from '@/lib/auth/auth-provider';
 
@@ -70,6 +78,7 @@ export function AccountMenu({
             {t('loans')}
           </Link>
         </DropdownMenuItem>
+        <ConsoleLinks />
         <DropdownMenuSeparator />
         <DropdownMenuItem
           className="text-destructive"
@@ -84,5 +93,34 @@ export function AccountMenu({
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+
+/** Admin consoles, only for people who can open them. */
+function ConsoleLinks() {
+  const t = useTranslations('nav');
+  const me = useMe().data;
+  if (!me) return null;
+  const superAdmin = me.platformRole === 'SUPER_ADMIN';
+  const moderator = superAdmin || adminOptions(me).length > 0;
+  if (!moderator) return null;
+  return (
+    <>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem asChild>
+        <Link href="/admin">
+          <ShieldCheck />
+          {t('admin')}
+        </Link>
+      </DropdownMenuItem>
+      {superAdmin && (
+        <DropdownMenuItem asChild>
+          <Link href="/platform">
+            <Building2 />
+            {t('platform')}
+          </Link>
+        </DropdownMenuItem>
+      )}
+    </>
   );
 }

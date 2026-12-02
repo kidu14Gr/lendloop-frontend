@@ -7,7 +7,7 @@ const intl = createIntlMiddleware(routing);
 
 /** Signed-in area. Everything else (landing, sign-in/up…) is public. */
 const SIGNED_IN_AREA =
-  /^\/(?:am\/|en\/)?(?:rentals|share|loans|messages|notifications|profile|onboarding|admin)(?:\/|$)/;
+  /^\/(?:am\/|en\/)?(?:rentals|share|loans|messages|notifications|profile|onboarding|admin|platform)(?:\/|$)/;
 
 /**
  * Runs before every page: sends visitors without a session to sign-in (in

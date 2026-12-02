@@ -1,7 +1,7 @@
 import { initials } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
-/** User avatar with initials fallback. Plain <img>: Clerk URLs are already optimized. */
+/** User avatar with initials fallback. Plain <img>: provider URLs (Google) are already sized. */
 export function Avatar({
   name,
   src,

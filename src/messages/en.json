@@ -14,7 +14,8 @@
     "signIn": "Sign in",
     "signUp": "Join your neighborhood",
     "signOut": "Sign out",
-    "shareShort": "Share"
+    "shareShort": "Share",
+    "platform": "Platform admin"
   },
   "language": {
     "label": "Language",
@@ -386,7 +387,18 @@
     "CURRENT_PASSWORD_INVALID": "Your current password is incorrect.",
     "SESSION_EXPIRED": "Your session ended. Please sign in again.",
     "GOOGLE_SIGN_IN_DISABLED": "Google sign-in isn’t available.",
-    "GOOGLE_TOKEN_INVALID": "Google sign-in failed. Please try again."
+    "GOOGLE_TOKEN_INVALID": "Google sign-in failed. Please try again.",
+    "CANNOT_TARGET_SELF": "You can't do that to your own account.",
+    "LAST_SUPER_ADMIN": "There must always be at least one super admin.",
+    "LAST_ADMIN": "A community needs at least one admin. Promote someone else first.",
+    "SLUG_TAKEN": "That web address is already used. Pick another.",
+    "SETTING_UNKNOWN": "That setting doesn't exist.",
+    "MEMBERSHIP_INVALID_TRANSITION": "That membership changed meanwhile. Refresh and try again.",
+    "REPORT_INVALID_TRANSITION": "That report was already handled. Refresh to see the latest.",
+    "CATEGORY_INVALID_PARENT": "That parent category can't be used here.",
+    "REPORT_DUPLICATE": "You already reported this.",
+    "CANNOT_REPORT_SELF": "You can't report yourself.",
+    "REPORT_TARGET_NOT_FOUND": "We couldn't find what you're reporting."
   },
   "pricing": {
     "free": "Free",
@@ -721,5 +733,664 @@
     "signOutOthers": "Sign out other devices",
     "revoked": "{count, plural, =0 {No other devices} one {Signed out # device} other {Signed out # devices}}",
     "thisDevice": "This device"
+  },
+  "console": {
+    "adminTitle": "Community admin",
+    "platformTitle": "Platform admin",
+    "communityConsole": "Community admin",
+    "platformConsole": "Platform admin",
+    "pickCommunity": "Choose a community",
+    "noCommunities": "No community yet",
+    "noCommunitiesBody": "There's no community to manage yet. Create one from the platform console.",
+    "toPlatform": "Platform console",
+    "toCommunity": "Community console",
+    "loadMore": "Load more",
+    "noAccess": {
+      "title": "This area is for admins",
+      "body": "Your account doesn't have access to this console. If you think it should, ask your community admin.",
+      "back": "Back to Rentals"
+    },
+    "nav": {
+      "overview": "Overview",
+      "members": "Members",
+      "reports": "Reports",
+      "disputes": "Disputes",
+      "invites": "Invite codes",
+      "settings": "Settings",
+      "activity": "Activity",
+      "users": "Users",
+      "communities": "Communities",
+      "catalog": "Catalog",
+      "platformSettings": "Settings"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "PENDING": "Pending",
+      "OPEN": "Open",
+      "REVIEWING": "Reviewing",
+      "RESOLVED": "Resolved",
+      "DISMISSED": "Dismissed",
+      "SUSPENDED": "Suspended",
+      "BANNED": "Banned",
+      "REJECTED": "Rejected",
+      "LEFT": "Left",
+      "REVOKED": "Revoked",
+      "EXPIRED": "Expired",
+      "USED_UP": "Used up",
+      "DISPUTED": "Disputed",
+      "INACTIVE": "Inactive"
+    },
+    "admin": {
+      "roles": {
+        "MEMBER": "Member",
+        "MODERATOR": "Moderator",
+        "ADMIN": "Admin"
+      },
+      "overview": {
+        "metaTitle": "Overview",
+        "title": "Overview",
+        "subtitle": "How {name} is doing at a glance.",
+        "members": "Members",
+        "pending": "Waiting for approval",
+        "listings": "Active listings",
+        "reports": "Open reports",
+        "sharePosts": "Open share posts",
+        "activeUsers": "Active members",
+        "newMembers": "New members",
+        "disputes": "Disputed loans",
+        "last30": "Last 30 days",
+        "last7": "Last 7 days",
+        "loansChart": "Loans in the last 30 days",
+        "topCategories": "Most listed categories",
+        "noCategories": "No listings yet.",
+        "attention": {
+          "title": "Needs your attention",
+          "empty": "All caught up",
+          "pending": "{count, plural, one {# person is} other {# people are}} waiting to join",
+          "reports": "{count, plural, one {# report needs} other {# reports need}} a decision",
+          "disputes": "{count, plural, one {# loan is} other {# loans are}} in dispute"
+        }
+      },
+      "members": {
+        "metaTitle": "Members",
+        "title": "Members",
+        "subtitle": "Approve neighbors, manage roles and keep the community safe.",
+        "tabsLabel": "Membership status",
+        "tabs": {
+          "pending": "Pending",
+          "active": "Active",
+          "suspended": "Suspended",
+          "rejected": "Rejected"
+        },
+        "search": "Search by name",
+        "emptySearch": "No one matches that name.",
+        "empty": {
+          "pending": "No one is waiting for approval",
+          "active": "No active members yet",
+          "suspended": "No suspended members",
+          "rejected": "No rejected applications"
+        },
+        "you": "You",
+        "applied": "Applied",
+        "joined": "Joined",
+        "updated": "Updated",
+        "address": "Address",
+        "inviteCode": "Invite code",
+        "noInviteCode": "None",
+        "note": "Note from applicant",
+        "proof": "Proof of residence",
+        "viewProof": "View document",
+        "noProof": "No proof uploaded",
+        "rejectionReason": "Reason",
+        "approve": "Approve",
+        "reject": "Reject",
+        "suspend": "Suspend",
+        "reinstate": "Reinstate",
+        "changeRole": "Role of {name}",
+        "approved": "{name} is now a member",
+        "rejected": "{name}'s application was rejected",
+        "suspended": "{name} was suspended",
+        "reinstated": "{name} is active again",
+        "rejectTitle": "Reject {name}?",
+        "rejectBody": "They'll be told their application wasn't accepted. They can apply again later.",
+        "reasonForApplicant": "Reason (shown to the applicant)",
+        "suspendTitle": "Suspend {name}?",
+        "suspendBody": "They lose access to the community until an admin reinstates them.",
+        "reasonInternal": "Reason (kept in the activity log)",
+        "roleTitle": "Make {name} a {role}?",
+        "roleConfirm": "Change role",
+        "roleChanged": "{name} is now a {role}",
+        "roleBody": {
+          "MEMBER": "Members can list items, borrow, share and chat.",
+          "MODERATOR": "Moderators can also review reports, see members and resolve loan disputes.",
+          "ADMIN": "Admins can do everything: approve members, manage roles, invite codes and community settings."
+        }
+      },
+      "reports": {
+        "metaTitle": "Reports",
+        "title": "Reports",
+        "subtitle": "Things neighbors flagged. Decide what happens next.",
+        "tabsLabel": "Report status",
+        "tabs": {
+          "open": "Open",
+          "resolved": "Resolved",
+          "dismissed": "Dismissed"
+        },
+        "empty": {
+          "open": "No open reports",
+          "resolved": "No resolved reports yet",
+          "dismissed": "No dismissed reports"
+        },
+        "emptyOpenBody": "Your neighborhood is calm. New reports will show up here.",
+        "reasons": {
+          "SPAM": "Spam",
+          "INAPPROPRIATE": "Inappropriate",
+          "FRAUD": "Fraud",
+          "DAMAGED_ITEM": "Damaged item",
+          "NO_SHOW": "No-show",
+          "SAFETY": "Safety",
+          "OTHER": "Other"
+        },
+        "targets": {
+          "USER": "Person",
+          "LISTING": "Listing",
+          "SHARE_POST": "Share post",
+          "MESSAGE": "Message",
+          "LOAN": "Loan",
+          "REVIEW": "Review"
+        },
+        "onTarget": "{count} reports on this",
+        "rating": "Rating: {rating}/5",
+        "reporterSays": "Reporter says:",
+        "reportedBy": "Reported it",
+        "closedBy": "Closed by {name}",
+        "markReviewing": "Mark as reviewing",
+        "markedReviewing": "Marked as reviewing",
+        "resolve": "Resolve",
+        "dismiss": "Dismiss",
+        "resolveTitle": "Resolve this report",
+        "resolveBody": "Explain what you did. Other open reports on the same thing close too.",
+        "resolution": "What did you do?",
+        "removeContent": "Remove the reported content",
+        "removeContentHint": "It disappears for everyone. This can't be undone.",
+        "resolved": "Report resolved",
+        "dismissTitle": "Dismiss this report?",
+        "dismissBody": "Use this when nothing needs to change.",
+        "dismissNote": "Note",
+        "dismissed": "Report dismissed"
+      },
+      "disputes": {
+        "metaTitle": "Disputes",
+        "title": "Disputes",
+        "subtitle": "Loans where the borrower and lender disagree. Talk to both, then decide.",
+        "empty": "No disputes",
+        "emptyBody": "When a loan is disputed it will wait for you here.",
+        "borrower": "Borrower",
+        "lender": "Lender",
+        "total": "Total",
+        "paid": "Paid",
+        "payment": "Payment",
+        "free": "Free",
+        "paymentStatus": {
+          "NOT_REQUIRED": "Not required",
+          "PENDING": "Pending",
+          "PAID": "Paid",
+          "WAIVED": "Waived",
+          "REFUNDED": "Refunded"
+        },
+        "resolve": "Resolve dispute",
+        "resolveTitle": "Resolve the dispute over “{title}”",
+        "resolveBody": "Both neighbors are notified of your decision.",
+        "outcome": "Outcome",
+        "outcomes": {
+          "RETURNED": {
+            "label": "The item was returned",
+            "hint": "Closes the loan as returned. Reviews open for both."
+          },
+          "CANCELLED": {
+            "label": "Cancel the loan",
+            "hint": "Closes the loan as cancelled."
+          }
+        },
+        "note": "Note for both neighbors",
+        "confirm": "Confirm decision",
+        "resolved": "Dispute resolved"
+      },
+      "invites": {
+        "metaTitle": "Invite codes",
+        "title": "Invite codes",
+        "subtitle": "Share a code with neighbors so they can apply to join.",
+        "create": "New code",
+        "showInactive": "Show used, expired and revoked codes",
+        "empty": "No invite codes",
+        "emptyBody": "Create a code and share it with your neighbors.",
+        "hint": "Neighbors enter this code when they apply.",
+        "uses": "Uses",
+        "expires": "Expires",
+        "never": "Never",
+        "copy": "Copy",
+        "copied": "Code copied",
+        "copyFailed": "Couldn't copy. Select the code and copy it.",
+        "revoke": "Revoke",
+        "revokeTitle": "Revoke {code}?",
+        "revokeBody": "The code stops working right away. People who already joined stay members.",
+        "revoked": "Code revoked",
+        "createTitle": "New invite code",
+        "createBody": "Leave both empty for a code that never runs out.",
+        "maxUses": "Maximum uses",
+        "maxUsesHint": "Empty = unlimited",
+        "maxUsesInvalid": "Use a number from 1 to 10,000",
+        "expiry": "Expires on",
+        "expiryHint": "Empty = never",
+        "expiryInvalid": "Pick today or a later date",
+        "invalid": "Please fix the highlighted fields.",
+        "created": "Code {code} created"
+      },
+      "settings": {
+        "metaTitle": "Settings",
+        "title": "Community settings",
+        "subtitle": "How your neighborhood appears and the rules it runs on.",
+        "profile": "Profile",
+        "name": "Name",
+        "description": "Description",
+        "city": "City",
+        "rules": "Rules",
+        "requireInviteCode": "Require an invite code",
+        "requireInviteCodeHint": "Only people with a code can apply to join.",
+        "lifetime": "Share posts stay open for (hours)",
+        "lifetimeHint": "Between 1 and 720 hours (30 days).",
+        "lifetimeInvalid": "Use a number from 1 to 720",
+        "save": "Save changes",
+        "saved": "Settings saved"
+      },
+      "activity": {
+        "metaTitle": "Activity",
+        "title": "Activity",
+        "subtitle": "Every admin action in this community, newest first.",
+        "filter": "Filter activity",
+        "empty": "Nothing here yet",
+        "system": "LendLoop",
+        "filters": {
+          "all": "All activity",
+          "membership": "Members",
+          "report": "Reports",
+          "invite_code": "Invite codes",
+          "loan": "Loans",
+          "community": "Community",
+          "listing": "Listings",
+          "share_post": "Share posts"
+        },
+        "actions": {
+          "membership": {
+            "applied": "applied to join",
+            "reapplied": "applied again",
+            "left": "left the community",
+            "approved": "approved a member",
+            "rejected": "rejected an application",
+            "suspended": "suspended a member",
+            "reinstated": "reinstated a member",
+            "role_changed": "changed a member's role"
+          },
+          "report": {
+            "resolved": "resolved a report",
+            "dismissed": "dismissed a report"
+          },
+          "invite_code": {
+            "created": "created an invite code",
+            "revoked": "revoked an invite code"
+          },
+          "loan": {
+            "dispute_resolved": "resolved a loan dispute"
+          },
+          "community": {
+            "created": "created the community",
+            "updated": "updated community settings"
+          },
+          "listing": {
+            "removed": "removed a listing"
+          },
+          "share_post": {
+            "removed": "removed a share post"
+          },
+          "message": {
+            "removed": "removed a message"
+          },
+          "review": {
+            "removed": "removed a review"
+          },
+          "category": {
+            "created": "created a category",
+            "updated": "updated a category"
+          }
+        }
+      }
+    },
+    "platform": {
+      "loanStatus": {
+        "REQUESTED": "Requested",
+        "APPROVED": "Approved",
+        "REJECTED": "Rejected",
+        "CANCELLED": "Cancelled",
+        "PICKED_UP": "Picked up",
+        "OVERDUE": "Overdue",
+        "RETURNED": "Returned",
+        "DISPUTED": "Disputed"
+      },
+      "overview": {
+        "metaTitle": "Overview",
+        "title": "Platform overview",
+        "subtitle": "How LendLoop is doing across every neighborhood.",
+        "users": "Users",
+        "activeUsers": "Active users",
+        "last30": "Last 30 days",
+        "newUsers": "New users",
+        "last7": "Last 7 days",
+        "members": "Active members",
+        "pending": "Waiting for approval",
+        "listings": "Active listings",
+        "reports": "Open reports",
+        "sharePosts": "Open share posts",
+        "loans30": "Loans (30 days)",
+        "loansPerDay": "Loans per day",
+        "byStatus": "Loans by status",
+        "noLoans": "No loans yet.",
+        "topCategories": "Top categories",
+        "noCategories": "No listings yet.",
+        "listingsCount": "{count, plural, one {# listing} other {# listings}}",
+        "communities": "Communities",
+        "seeAll": "See all",
+        "communityLine": "{members} members · {pending} pending · {reports} reports"
+      },
+      "users": {
+        "metaTitle": "Users",
+        "title": "Users",
+        "subtitle": "Find anyone on LendLoop, check their record and take action.",
+        "search": "Search users",
+        "searchPlaceholder": "Name, email or phone",
+        "statusFilter": "Filter by status",
+        "allStatuses": "All statuses",
+        "status": {
+          "ACTIVE": "Active",
+          "SUSPENDED": "Suspended",
+          "BANNED": "Banned"
+        },
+        "roleFilter": "Filter by role",
+        "allRoles": "All roles",
+        "role": {
+          "USER": "User",
+          "SUPER_ADMIN": "Super admin"
+        },
+        "empty": "No users found",
+        "emptyBody": "Try a different name, email or filter.",
+        "deleted": "Deleted",
+        "communitiesCount": "{count, plural, =0 {No communities} one {# community} other {# communities}}",
+        "lastSeen": "Last seen",
+        "detailTitle": "User",
+        "emailVerified": "Email verified",
+        "emailUnverified": "Email not verified",
+        "phoneVerified": "Phone verified",
+        "phoneUnverified": "Phone not verified",
+        "stats": {
+          "borrowed": "Borrowed",
+          "lent": "Lent",
+          "listings": "Active listings",
+          "reports": "Reports against",
+          "rating": "Rating",
+          "reviews": "{count, plural, =0 {No reviews} one {# review} other {# reviews}}"
+        },
+        "memberships": "Communities",
+        "noMemberships": "Not a member of any community.",
+        "communityRole": {
+          "MEMBER": "Member",
+          "MODERATOR": "Moderator",
+          "ADMIN": "Admin"
+        },
+        "joined": "Joined",
+        "isYou": "This is your account. Another super admin has to change it.",
+        "reason": "Reason (kept in the audit log)",
+        "actions": {
+          "reactivate": "Reactivate",
+          "suspend": "Suspend",
+          "ban": "Ban",
+          "promote": "Make super admin",
+          "demote": "Remove super admin"
+        },
+        "confirm": {
+          "reactivate": {
+            "title": "Reactivate {name}?",
+            "body": "They can sign in and use LendLoop again."
+          },
+          "suspend": {
+            "title": "Suspend {name}?",
+            "body": "They're signed out everywhere and can't sign in until reactivated."
+          },
+          "ban": {
+            "title": "Ban {name}?",
+            "body": "A permanent block for serious abuse. They're signed out everywhere."
+          },
+          "promote": {
+            "title": "Make {name} a super admin?",
+            "body": "They'll be able to manage every community, user and setting."
+          },
+          "demote": {
+            "title": "Remove super admin from {name}?",
+            "body": "They keep their community roles but lose platform access."
+          }
+        },
+        "done": {
+          "reactivate": "{name} is active again",
+          "suspend": "{name} is suspended",
+          "ban": "{name} is banned",
+          "promote": "{name} is now a super admin",
+          "demote": "{name} is no longer a super admin"
+        }
+      },
+      "communities": {
+        "metaTitle": "Communities",
+        "title": "Communities",
+        "subtitle": "Every neighborhood on LendLoop, at a glance.",
+        "create": "Create community",
+        "empty": "No communities yet",
+        "emptyBody": "Create the first neighborhood to start inviting members.",
+        "members": "Members",
+        "pending": "Pending",
+        "listings": "Listings",
+        "openLoans": "Open loans",
+        "openReports": "Reports",
+        "created": "Created",
+        "activeLabel": "{name} is active",
+        "openConsole": "Open console",
+        "activateTitle": "Activate {name}?",
+        "deactivateTitle": "Deactivate {name}?",
+        "activateBody": "Members can use it and new neighbors can apply again.",
+        "deactivateBody": "New applications are paused. Existing data stays safe and you can turn it back on any time.",
+        "activate": "Activate",
+        "deactivate": "Deactivate",
+        "activated": "{name} is active",
+        "deactivated": "{name} is deactivated",
+        "form": {
+          "title": "Create a community",
+          "description": "A neighborhood with its own members, listings and admins.",
+          "name": "Name",
+          "namePlaceholder": "e.g. Bole Neighbors",
+          "slug": "Web address",
+          "slugHint": "Lowercase letters, numbers and dashes. Can’t be changed later.",
+          "slugTaken": "That address is already used by another community.",
+          "slugPattern": "Use lowercase letters, numbers and single dashes only.",
+          "city": "City",
+          "descriptionLabel": "Description",
+          "requireInviteCode": "Require an invite code to apply",
+          "submit": "Create community",
+          "created": "{name} was created"
+        }
+      },
+      "catalog": {
+        "metaTitle": "Catalog",
+        "title": "Catalog",
+        "subtitle": "Categories and item templates every community starts from.",
+        "tabs": {
+          "categories": "Categories",
+          "items": "Catalog items"
+        },
+        "categories": {
+          "count": "{count, plural, one {# category} other {# categories}}",
+          "create": "New category",
+          "empty": "No categories yet",
+          "order": "order {order}",
+          "scope": {
+            "RENTAL": "Rentals",
+            "SHARE": "Share",
+            "BOTH": "Both"
+          },
+          "activeLabel": "{name} is active",
+          "edit": "Edit",
+          "editLabel": "Edit {name}",
+          "enabled": "{name} is visible",
+          "disabled": "{name} is hidden",
+          "toggleFailed": "Couldn’t change that. Try again.",
+          "saved": "{name} saved",
+          "createTitle": "New category",
+          "editTitle": "Edit category"
+        },
+        "items": {
+          "search": "Search items",
+          "categoryFilter": "Filter by category",
+          "allCategories": "All categories",
+          "create": "New item",
+          "empty": "No items match",
+          "noPrice": "No suggested price",
+          "activeLabel": "{name} is active",
+          "edit": "Edit",
+          "editLabel": "Edit {name}",
+          "enabled": "{name} is visible",
+          "disabled": "{name} is hidden",
+          "toggleFailed": "Couldn’t change that. Try again.",
+          "saved": "{name} saved",
+          "createTitle": "New catalog item",
+          "editTitle": "Edit catalog item"
+        },
+        "form": {
+          "slug": "Slug",
+          "slugHint": "Lowercase letters, numbers and dashes. Can’t be changed later.",
+          "slugTaken": "That slug is already taken.",
+          "scope": "Used for",
+          "parent": "Parent category",
+          "noParent": "None (top level)",
+          "enName": "English name",
+          "amName": "Amharic name",
+          "enDescription": "English description",
+          "amDescription": "Amharic description",
+          "icon": "Icon",
+          "iconHint": "A Lucide icon name, e.g. hammer",
+          "sortOrder": "Sort order",
+          "category": "Category",
+          "pickCategory": "Choose a category",
+          "suggestedPrice": "Suggested price",
+          "hasPrice": "Suggest a price",
+          "amount": "Amount",
+          "amountInvalid": "Enter an amount above zero.",
+          "currency": "Currency",
+          "period": "Per"
+        },
+        "period": {
+          "HOUR": "hour",
+          "DAY": "day",
+          "WEEK": "week"
+        }
+      },
+      "settings": {
+        "metaTitle": "Settings",
+        "title": "Platform settings",
+        "subtitle": "Shown in the web and mobile apps right away.",
+        "saved": "Setting saved",
+        "lastChanged": "Last changed by {name}",
+        "neverChanged": "Using the default value",
+        "maintenance": {
+          "title": "Maintenance banner",
+          "body": "Warn everyone about planned downtime or problems.",
+          "enabled": "Show the banner",
+          "messageEn": "Message (English)",
+          "messageAm": "Message (Amharic)",
+          "enRequired": "Add the English message too.",
+          "placeholder": "e.g. LendLoop will be offline Sunday 2–4 AM."
+        },
+        "support": {
+          "title": "Support contact",
+          "body": "How members reach you for help.",
+          "email": "Support email",
+          "phone": "Support phone",
+          "phoneHint": "International format, e.g. +251911234567"
+        },
+        "version": {
+          "title": "Minimum app version",
+          "body": "Older mobile apps are asked to update.",
+          "ios": "iOS",
+          "android": "Android",
+          "hint": "Format: 1.2.3"
+        }
+      },
+      "activity": {
+        "metaTitle": "Activity",
+        "title": "Activity log",
+        "subtitle": "Who changed what, across the platform.",
+        "actionFilter": "Filter by type",
+        "allActions": "All activity",
+        "groups": {
+          "user": "Users",
+          "setting": "Settings",
+          "community": "Communities",
+          "membership": "Memberships",
+          "invite_code": "Invite codes",
+          "report": "Reports",
+          "loan": "Loans",
+          "category": "Categories",
+          "catalog_item": "Catalog items",
+          "listing": "Listings",
+          "payment": "Payments",
+          "auth": "Sign-in & security",
+          "share_post": "Share posts"
+        },
+        "communityFilter": "Filter by community",
+        "allCommunities": "All communities",
+        "empty": "Nothing here yet",
+        "emptyBody": "Changes made by admins will appear here.",
+        "system": "System",
+        "actions": {
+          "user_updated": "User account changed",
+          "setting_updated": "Platform setting changed",
+          "community_created": "Community created",
+          "community_updated": "Community updated",
+          "invite_code_created": "Invite code created",
+          "invite_code_revoked": "Invite code revoked",
+          "membership_applied": "Applied to join",
+          "membership_reapplied": "Applied again",
+          "membership_left": "Left the community",
+          "membership_approved": "Member approved",
+          "membership_rejected": "Application rejected",
+          "membership_suspended": "Member suspended",
+          "membership_reinstated": "Member reinstated",
+          "membership_role_changed": "Member role changed",
+          "report_resolved": "Report resolved",
+          "report_dismissed": "Report dismissed",
+          "message_removed": "Message removed",
+          "review_removed": "Review removed",
+          "share_post_removed": "Share post removed",
+          "listing_removed": "Listing removed",
+          "loan_dispute_resolved": "Dispute resolved",
+          "category_created": "Category created",
+          "category_updated": "Category updated",
+          "catalog_item_created": "Catalog item created",
+          "catalog_item_updated": "Catalog item updated",
+          "auth_password_changed": "Password changed",
+          "auth_password_reset": "Password reset",
+          "auth_verified": "Account verified",
+          "listing_moderated": "Listing paused or archived by a moderator",
+          "payment_recorded": "Payment recorded",
+          "payment_refunded": "Payment refunded",
+          "payment_waived": "Payment waived",
+          "share_post_closed_by_moderator": "Share post closed by a moderator"
+        }
+      }
+    }
   }
 }

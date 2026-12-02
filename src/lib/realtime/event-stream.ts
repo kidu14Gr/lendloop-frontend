@@ -1,5 +1,5 @@
 /**
- * Minimal Server-Sent Events client over fetch, so we can send the Clerk
+ * Minimal Server-Sent Events client over fetch, so we can send the access
  * token in the Authorization header (the browser's EventSource can't).
  * Reconnects with backoff and a fresh token whenever the stream drops.
  */

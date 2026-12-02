@@ -6,7 +6,7 @@ export type ApiClient = Client<paths>;
 
 /**
  * Typed client for the LendLoop API (types generated from its OpenAPI
- * document: `npm run api:types`). Adds the Clerk session token and the UI
+ * document: `npm run api:types`). Adds the access token and the UI
  * language to every request.
  */
 export function createApiClient(options: {

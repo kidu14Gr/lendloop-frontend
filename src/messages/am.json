@@ -14,7 +14,8 @@
     "signIn": "ይግቡ",
     "signUp": "ሰፈርዎን ይቀላቀሉ",
     "signOut": "ይውጡ",
-    "shareShort": "መጋራት"
+    "shareShort": "መጋራት",
+    "platform": "የመድረክ አስተዳደር"
   },
   "language": {
     "label": "ቋንቋ",
@@ -386,7 +387,18 @@
     "CURRENT_PASSWORD_INVALID": "የአሁኑ የይለፍ ቃልዎ ትክክል አይደለም።",
     "SESSION_EXPIRED": "ክፍለ ጊዜዎ አብቅቷል። እባክዎ እንደገና ይግቡ።",
     "GOOGLE_SIGN_IN_DISABLED": "በGoogle መግባት አይገኝም።",
-    "GOOGLE_TOKEN_INVALID": "በGoogle መግባት አልተሳካም። እንደገና ይሞክሩ።"
+    "GOOGLE_TOKEN_INVALID": "በGoogle መግባት አልተሳካም። እንደገና ይሞክሩ።",
+    "CANNOT_TARGET_SELF": "ይህን በራስዎ መለያ ላይ ማድረግ አይችሉም።",
+    "LAST_SUPER_ADMIN": "ሁልጊዜ ቢያንስ አንድ ዋና አስተዳዳሪ መኖር አለበት።",
+    "LAST_ADMIN": "ማህበረሰቡ ቢያንስ አንድ አስተዳዳሪ ያስፈልገዋል። መጀመሪያ ሌላ ሰው ያሳድጉ።",
+    "SLUG_TAKEN": "ይህ የድር አድራሻ ተይዟል። ሌላ ይምረጡ።",
+    "SETTING_UNKNOWN": "ይህ ቅንብር የለም።",
+    "MEMBERSHIP_INVALID_TRANSITION": "አባልነቱ በዚህ መሀል ተቀይሯል። ያድሱና እንደገና ይሞክሩ።",
+    "REPORT_INVALID_TRANSITION": "ሪፖርቱ አስቀድሞ ተስተናግዷል። የቅርብ ጊዜውን ለማየት ያድሱ።",
+    "CATEGORY_INVALID_PARENT": "ይህ ዋና ምድብ እዚህ መጠቀም አይቻልም።",
+    "REPORT_DUPLICATE": "ይህን አስቀድመው ሪፖርት አድርገዋል።",
+    "CANNOT_REPORT_SELF": "ራስዎን ሪፖርት ማድረግ አይችሉም።",
+    "REPORT_TARGET_NOT_FOUND": "ሪፖርት የሚያደርጉትን ማግኘት አልቻልንም።"
   },
   "pricing": {
     "free": "ነጻ",
@@ -721,5 +733,664 @@
     "signOutOthers": "ከሌሎች መሣሪያዎች ውጣ",
     "revoked": "{count, plural, =0 {ሌላ መሣሪያ የለም} other {# መሣሪያ(ዎች) ወጥተዋል}}",
     "thisDevice": "ይህ መሣሪያ"
+  },
+  "console": {
+    "adminTitle": "የማህበረሰብ አስተዳደር",
+    "platformTitle": "የመድረክ አስተዳደር",
+    "communityConsole": "የማህበረሰብ አስተዳደር",
+    "platformConsole": "የመድረክ አስተዳደር",
+    "pickCommunity": "ማህበረሰብ ይምረጡ",
+    "noCommunities": "እስካሁን ማህበረሰብ የለም",
+    "noCommunitiesBody": "የሚያስተዳድሩት ማህበረሰብ እስካሁን የለም። ከመድረክ አስተዳደር አንዱን ይፍጠሩ።",
+    "toPlatform": "የመድረክ አስተዳደር",
+    "toCommunity": "የማህበረሰብ አስተዳደር",
+    "loadMore": "ተጨማሪ አሳይ",
+    "noAccess": {
+      "title": "ይህ ክፍል ለአስተዳዳሪዎች ነው",
+      "body": "መለያዎ ይህን ክፍል የመክፈት ፈቃድ የለውም። ሊኖረው ይገባል ብለው ካሰቡ የማህበረሰብዎን አስተዳዳሪ ይጠይቁ።",
+      "back": "ወደ ኪራዮች ተመለስ"
+    },
+    "nav": {
+      "overview": "አጠቃላይ እይታ",
+      "members": "አባላት",
+      "reports": "ሪፖርቶች",
+      "disputes": "ክርክሮች",
+      "invites": "የግብዣ ኮዶች",
+      "settings": "ቅንብሮች",
+      "activity": "እንቅስቃሴ",
+      "users": "ተጠቃሚዎች",
+      "communities": "ማህበረሰቦች",
+      "catalog": "ካታሎግ",
+      "platformSettings": "ቅንብሮች"
+    },
+    "status": {
+      "ACTIVE": "ንቁ",
+      "PENDING": "በመጠባበቅ ላይ",
+      "OPEN": "ክፍት",
+      "REVIEWING": "በመታየት ላይ",
+      "RESOLVED": "ተፈቷል",
+      "DISMISSED": "ውድቅ ተደርጓል",
+      "SUSPENDED": "ታግዷል",
+      "BANNED": "ተከልክሏል",
+      "REJECTED": "ተቀባይነት አላገኘም",
+      "LEFT": "ወጥቷል",
+      "REVOKED": "ተሰርዟል",
+      "EXPIRED": "ጊዜው አልፏል",
+      "USED_UP": "ተጠናቋል",
+      "DISPUTED": "በክርክር ላይ",
+      "INACTIVE": "የቦዘነ"
+    },
+    "admin": {
+      "roles": {
+        "MEMBER": "አባል",
+        "MODERATOR": "አወያይ",
+        "ADMIN": "አስተዳዳሪ"
+      },
+      "overview": {
+        "metaTitle": "አጠቃላይ እይታ",
+        "title": "አጠቃላይ እይታ",
+        "subtitle": "{name} እንዴት እንደሆነ በአጭሩ።",
+        "members": "አባላት",
+        "pending": "ፈቃድ የሚጠብቁ",
+        "listings": "ንቁ ዝርዝሮች",
+        "reports": "ክፍት ሪፖርቶች",
+        "sharePosts": "ክፍት የማጋራት ልጥፎች",
+        "activeUsers": "ንቁ አባላት",
+        "newMembers": "አዲስ አባላት",
+        "disputes": "በክርክር ላይ ያሉ ብድሮች",
+        "last30": "ባለፉት 30 ቀናት",
+        "last7": "ባለፉት 7 ቀናት",
+        "loansChart": "ባለፉት 30 ቀናት የተደረጉ ብድሮች",
+        "topCategories": "በብዛት የተዘረዘሩ ምድቦች",
+        "noCategories": "እስካሁን ምንም ዝርዝር የለም።",
+        "attention": {
+          "title": "ትኩረትዎን የሚሹ",
+          "empty": "ሁሉም ተጠናቋል",
+          "pending": "{count} ሰው(ዎች) ለመቀላቀል እየጠበቁ ነው",
+          "reports": "{count} ሪፖርት(ዎች) ውሳኔ ይጠብቃሉ",
+          "disputes": "{count} ብድር(ዎች) በክርክር ላይ ናቸው"
+        }
+      },
+      "members": {
+        "metaTitle": "አባላት",
+        "title": "አባላት",
+        "subtitle": "ጎረቤቶችን ይቀበሉ፣ ሚናዎችን ያስተዳድሩ፣ ማህበረሰቡን ደህንነቱን ይጠብቁ።",
+        "tabsLabel": "የአባልነት ሁኔታ",
+        "tabs": {
+          "pending": "በመጠባበቅ ላይ",
+          "active": "ንቁ",
+          "suspended": "የታገዱ",
+          "rejected": "ያልተቀበሉ"
+        },
+        "search": "በስም ይፈልጉ",
+        "emptySearch": "በዚህ ስም የሚገኝ የለም።",
+        "empty": {
+          "pending": "ፈቃድ የሚጠብቅ ሰው የለም",
+          "active": "እስካሁን ንቁ አባላት የሉም",
+          "suspended": "የታገዱ አባላት የሉም",
+          "rejected": "ያልተቀበሉ ማመልከቻዎች የሉም"
+        },
+        "you": "እርስዎ",
+        "applied": "ያመለከቱት",
+        "joined": "የተቀላቀሉት",
+        "updated": "የተዘመነው",
+        "address": "አድራሻ",
+        "inviteCode": "የግብዣ ኮድ",
+        "noInviteCode": "የለም",
+        "note": "የአመልካቹ መልዕክት",
+        "proof": "የነዋሪነት ማረጋገጫ",
+        "viewProof": "ሰነዱን ይመልከቱ",
+        "noProof": "ማረጋገጫ አልተጫነም",
+        "rejectionReason": "ምክንያት",
+        "approve": "ተቀበል",
+        "reject": "አትቀበል",
+        "suspend": "አግድ",
+        "reinstate": "መልስ",
+        "changeRole": "የ{name} ሚና",
+        "approved": "{name} አሁን አባል ነው",
+        "rejected": "የ{name} ማመልከቻ ተቀባይነት አላገኘም",
+        "suspended": "{name} ታግዷል",
+        "reinstated": "{name} እንደገና ንቁ ነው",
+        "rejectTitle": "{name}ን አይቀበሉም?",
+        "rejectBody": "ማመልከቻቸው ተቀባይነት እንዳላገኘ ይነገራቸዋል። በኋላ እንደገና ማመልከት ይችላሉ።",
+        "reasonForApplicant": "ምክንያት (ለአመልካቹ ይታያል)",
+        "suspendTitle": "{name}ን ያግዳሉ?",
+        "suspendBody": "አስተዳዳሪ እስኪመልሳቸው ድረስ ማህበረሰቡን መጠቀም አይችሉም።",
+        "reasonInternal": "ምክንያት (በእንቅስቃሴ መዝገብ ይቀመጣል)",
+        "roleTitle": "{name}ን {role} ያደርጋሉ?",
+        "roleConfirm": "ሚና ቀይር",
+        "roleChanged": "{name} አሁን {role} ነው",
+        "roleBody": {
+          "MEMBER": "አባላት ዕቃ መዘርዘር፣ መዋስ፣ ማጋራትና መወያየት ይችላሉ።",
+          "MODERATOR": "አወያዮች በተጨማሪ ሪፖርቶችን ማየት፣ አባላትን ማየትና የብድር ክርክሮችን መፍታት ይችላሉ።",
+          "ADMIN": "አስተዳዳሪዎች ሁሉንም ማድረግ ይችላሉ፦ አባላትን መቀበል፣ ሚናዎችን፣ የግብዣ ኮዶችንና የማህበረሰብ ቅንብሮችን ማስተዳደር።"
+        }
+      },
+      "reports": {
+        "metaTitle": "ሪፖርቶች",
+        "title": "ሪፖርቶች",
+        "subtitle": "ጎረቤቶች የጠቆሟቸው ነገሮች። ቀጥሎ ምን እንደሚሆን ይወስኑ።",
+        "tabsLabel": "የሪፖርት ሁኔታ",
+        "tabs": {
+          "open": "ክፍት",
+          "resolved": "የተፈቱ",
+          "dismissed": "ውድቅ የተደረጉ"
+        },
+        "empty": {
+          "open": "ክፍት ሪፖርቶች የሉም",
+          "resolved": "እስካሁን የተፈቱ ሪፖርቶች የሉም",
+          "dismissed": "ውድቅ የተደረጉ ሪፖርቶች የሉም"
+        },
+        "emptyOpenBody": "ሰፈርዎ ሰላም ነው። አዳዲስ ሪፖርቶች እዚህ ይታያሉ።",
+        "reasons": {
+          "SPAM": "አይፈለጌ",
+          "INAPPROPRIATE": "ተገቢ ያልሆነ",
+          "FRAUD": "ማጭበርበር",
+          "DAMAGED_ITEM": "የተበላሸ ዕቃ",
+          "NO_SHOW": "አልመጣም",
+          "SAFETY": "ደህንነት",
+          "OTHER": "ሌላ"
+        },
+        "targets": {
+          "USER": "ሰው",
+          "LISTING": "ዝርዝር",
+          "SHARE_POST": "የማጋራት ልጥፍ",
+          "MESSAGE": "መልዕክት",
+          "LOAN": "ብድር",
+          "REVIEW": "ግምገማ"
+        },
+        "onTarget": "በዚህ ላይ {count} ሪፖርቶች",
+        "rating": "ደረጃ፦ {rating}/5",
+        "reporterSays": "ሪፖርት አድራጊው፦",
+        "reportedBy": "ሪፖርት ያደረገው",
+        "closedBy": "የዘጋው {name}",
+        "markReviewing": "እየታየ ነው በል",
+        "markedReviewing": "እየታየ እንደሆነ ተመዝግቧል",
+        "resolve": "ፍታ",
+        "dismiss": "ውድቅ አድርግ",
+        "resolveTitle": "ይህን ሪፖርት ይፍቱ",
+        "resolveBody": "ያደረጉትን ያስረዱ። በዚያው ነገር ላይ ያሉ ሌሎች ክፍት ሪፖርቶችም ይዘጋሉ።",
+        "resolution": "ምን አደረጉ?",
+        "removeContent": "ሪፖርት የተደረገውን ይዘት አስወግድ",
+        "removeContentHint": "ለሁሉም ይጠፋል። መመለስ አይቻልም።",
+        "resolved": "ሪፖርቱ ተፈቷል",
+        "dismissTitle": "ይህን ሪፖርት ውድቅ ያደርጋሉ?",
+        "dismissBody": "ምንም መቀየር ሳያስፈልግ ሲቀር ይጠቀሙበት።",
+        "dismissNote": "ማስታወሻ",
+        "dismissed": "ሪፖርቱ ውድቅ ተደርጓል"
+      },
+      "disputes": {
+        "metaTitle": "ክርክሮች",
+        "title": "ክርክሮች",
+        "subtitle": "ተዋሹና አዋሹ ያልተስማሙባቸው ብድሮች። ሁለቱንም አነጋግረው ይወስኑ።",
+        "empty": "ክርክሮች የሉም",
+        "emptyBody": "ብድር ክርክር ውስጥ ሲገባ እዚህ ይጠብቅዎታል።",
+        "borrower": "ተዋሽ",
+        "lender": "አዋሽ",
+        "total": "ጠቅላላ",
+        "paid": "የተከፈለ",
+        "payment": "ክፍያ",
+        "free": "ነፃ",
+        "paymentStatus": {
+          "NOT_REQUIRED": "አያስፈልግም",
+          "PENDING": "በመጠባበቅ ላይ",
+          "PAID": "ተከፍሏል",
+          "WAIVED": "ተትቷል",
+          "REFUNDED": "ተመልሷል"
+        },
+        "resolve": "ክርክሩን ፍታ",
+        "resolveTitle": "በ“{title}” ላይ ያለውን ክርክር ይፍቱ",
+        "resolveBody": "ሁለቱም ጎረቤቶች ውሳኔዎን ይነገራቸዋል።",
+        "outcome": "ውጤት",
+        "outcomes": {
+          "RETURNED": {
+            "label": "ዕቃው ተመልሷል",
+            "hint": "ብድሩ እንደተመለሰ ይዘጋል። ሁለቱም ግምገማ መስጠት ይችላሉ።"
+          },
+          "CANCELLED": {
+            "label": "ብድሩን ሰርዝ",
+            "hint": "ብድሩ እንደተሰረዘ ይዘጋል።"
+          }
+        },
+        "note": "ለሁለቱም ጎረቤቶች ማስታወሻ",
+        "confirm": "ውሳኔውን አረጋግጥ",
+        "resolved": "ክርክሩ ተፈቷል"
+      },
+      "invites": {
+        "metaTitle": "የግብዣ ኮዶች",
+        "title": "የግብዣ ኮዶች",
+        "subtitle": "ጎረቤቶች ለመቀላቀል እንዲያመለክቱ ኮድ ያጋሩ።",
+        "create": "አዲስ ኮድ",
+        "showInactive": "ያገለገሉ፣ ጊዜያቸው ያለፈና የተሰረዙ ኮዶችን አሳይ",
+        "empty": "የግብዣ ኮዶች የሉም",
+        "emptyBody": "ኮድ ይፍጠሩና ለጎረቤቶችዎ ያጋሩ።",
+        "hint": "ጎረቤቶች ሲያመለክቱ ይህን ኮድ ያስገባሉ።",
+        "uses": "አገልግሎት",
+        "expires": "የሚያበቃው",
+        "never": "በጭራሽ",
+        "copy": "ቅዳ",
+        "copied": "ኮዱ ተቀድቷል",
+        "copyFailed": "መቅዳት አልተቻለም። ኮዱን መርጠው ይቅዱት።",
+        "revoke": "ሰርዝ",
+        "revokeTitle": "{code}ን ይሰርዛሉ?",
+        "revokeBody": "ኮዱ ወዲያውኑ መስራት ያቆማል። ቀድመው የተቀላቀሉ አባላት እንደሆኑ ይቀጥላሉ።",
+        "revoked": "ኮዱ ተሰርዟል",
+        "createTitle": "አዲስ የግብዣ ኮድ",
+        "createBody": "ሁለቱንም ባዶ ከተዉት ኮዱ አያልቅም።",
+        "maxUses": "ከፍተኛ የአገልግሎት ብዛት",
+        "maxUsesHint": "ባዶ = ገደብ የለውም",
+        "maxUsesInvalid": "ከ1 እስከ 10,000 ያለ ቁጥር ይጠቀሙ",
+        "expiry": "የሚያበቃበት ቀን",
+        "expiryHint": "ባዶ = አያበቃም",
+        "expiryInvalid": "ዛሬን ወይም ከዚያ በኋላ ያለ ቀን ይምረጡ",
+        "invalid": "እባክዎ የተመለከቱትን መስኮች ያስተካክሉ።",
+        "created": "ኮድ {code} ተፈጥሯል"
+      },
+      "settings": {
+        "metaTitle": "ቅንብሮች",
+        "title": "የማህበረሰብ ቅንብሮች",
+        "subtitle": "ሰፈርዎ እንዴት እንደሚታይና የሚመራባቸው ደንቦች።",
+        "profile": "መገለጫ",
+        "name": "ስም",
+        "description": "መግለጫ",
+        "city": "ከተማ",
+        "rules": "ደንቦች",
+        "requireInviteCode": "የግብዣ ኮድ ይጠየቅ",
+        "requireInviteCodeHint": "ኮድ ያላቸው ብቻ ለመቀላቀል ማመልከት ይችላሉ።",
+        "lifetime": "የማጋራት ልጥፎች ክፍት የሚቆዩበት (ሰዓት)",
+        "lifetimeHint": "ከ1 እስከ 720 ሰዓት (30 ቀን)።",
+        "lifetimeInvalid": "ከ1 እስከ 720 ያለ ቁጥር ይጠቀሙ",
+        "save": "ለውጦቹን አስቀምጥ",
+        "saved": "ቅንብሮቹ ተቀምጠዋል"
+      },
+      "activity": {
+        "metaTitle": "እንቅስቃሴ",
+        "title": "እንቅስቃሴ",
+        "subtitle": "በዚህ ማህበረሰብ የተደረጉ የአስተዳደር ተግባራት በሙሉ፣ አዲሱ መጀመሪያ።",
+        "filter": "እንቅስቃሴን አጣራ",
+        "empty": "እስካሁን ምንም የለም",
+        "system": "LendLoop",
+        "filters": {
+          "all": "ሁሉም እንቅስቃሴ",
+          "membership": "አባላት",
+          "report": "ሪፖርቶች",
+          "invite_code": "የግብዣ ኮዶች",
+          "loan": "ብድሮች",
+          "community": "ማህበረሰብ",
+          "listing": "ዝርዝሮች",
+          "share_post": "የማጋራት ልጥፎች"
+        },
+        "actions": {
+          "membership": {
+            "applied": "ለመቀላቀል አመለከተ",
+            "reapplied": "እንደገና አመለከተ",
+            "left": "ማህበረሰቡን ለቀቀ",
+            "approved": "አባል ተቀበለ",
+            "rejected": "ማመልከቻ አልተቀበለም",
+            "suspended": "አባል አገደ",
+            "reinstated": "አባል መለሰ",
+            "role_changed": "የአባል ሚና ቀየረ"
+          },
+          "report": {
+            "resolved": "ሪፖርት ፈታ",
+            "dismissed": "ሪፖርት ውድቅ አደረገ"
+          },
+          "invite_code": {
+            "created": "የግብዣ ኮድ ፈጠረ",
+            "revoked": "የግብዣ ኮድ ሰረዘ"
+          },
+          "loan": {
+            "dispute_resolved": "የብድር ክርክር ፈታ"
+          },
+          "community": {
+            "created": "ማህበረሰቡን ፈጠረ",
+            "updated": "የማህበረሰብ ቅንብሮችን አዘመነ"
+          },
+          "listing": {
+            "removed": "ዝርዝር አስወገደ"
+          },
+          "share_post": {
+            "removed": "የማጋራት ልጥፍ አስወገደ"
+          },
+          "message": {
+            "removed": "መልዕክት አስወገደ"
+          },
+          "review": {
+            "removed": "ግምገማ አስወገደ"
+          },
+          "category": {
+            "created": "ምድብ ፈጠረ",
+            "updated": "ምድብ አዘመነ"
+          }
+        }
+      }
+    },
+    "platform": {
+      "loanStatus": {
+        "REQUESTED": "የተጠየቀ",
+        "APPROVED": "የጸደቀ",
+        "REJECTED": "ውድቅ የተደረገ",
+        "CANCELLED": "የተሰረዘ",
+        "PICKED_UP": "የተወሰደ",
+        "OVERDUE": "ጊዜው ያለፈበት",
+        "RETURNED": "የተመለሰ",
+        "DISPUTED": "በክርክር ላይ"
+      },
+      "overview": {
+        "metaTitle": "አጠቃላይ እይታ",
+        "title": "የመድረኩ አጠቃላይ እይታ",
+        "subtitle": "LendLoop በሁሉም ሰፈሮች እንዴት እየሄደ ነው።",
+        "users": "ተጠቃሚዎች",
+        "activeUsers": "ንቁ ተጠቃሚዎች",
+        "last30": "ያለፉት 30 ቀናት",
+        "newUsers": "አዲስ ተጠቃሚዎች",
+        "last7": "ያለፉት 7 ቀናት",
+        "members": "ንቁ አባላት",
+        "pending": "ማጽደቅ የሚጠብቁ",
+        "listings": "ንቁ ዝርዝሮች",
+        "reports": "ክፍት ሪፖርቶች",
+        "sharePosts": "ክፍት የማጋሪያ ልጥፎች",
+        "loans30": "ብድሮች (30 ቀናት)",
+        "loansPerDay": "በቀን የሚደረጉ ብድሮች",
+        "byStatus": "ብድሮች በሁኔታ",
+        "noLoans": "እስካሁን ብድር የለም።",
+        "topCategories": "ዋና ምድቦች",
+        "noCategories": "እስካሁን ዝርዝር የለም።",
+        "listingsCount": "{count, plural, one {# ዝርዝር} other {# ዝርዝሮች}}",
+        "communities": "ማህበረሰቦች",
+        "seeAll": "ሁሉንም ይመልከቱ",
+        "communityLine": "{members} አባላት · {pending} በመጠባበቅ · {reports} ሪፖርቶች"
+      },
+      "users": {
+        "metaTitle": "ተጠቃሚዎች",
+        "title": "ተጠቃሚዎች",
+        "subtitle": "በLendLoop ያለን ማንኛውንም ሰው ይፈልጉ፣ መረጃውን ይመልከቱና እርምጃ ይውሰዱ።",
+        "search": "ተጠቃሚዎችን ፈልግ",
+        "searchPlaceholder": "ስም፣ ኢሜይል ወይም ስልክ",
+        "statusFilter": "በሁኔታ አጣራ",
+        "allStatuses": "ሁሉም ሁኔታዎች",
+        "status": {
+          "ACTIVE": "ንቁ",
+          "SUSPENDED": "የታገደ",
+          "BANNED": "የተከለከለ"
+        },
+        "roleFilter": "በሚና አጣራ",
+        "allRoles": "ሁሉም ሚናዎች",
+        "role": {
+          "USER": "ተጠቃሚ",
+          "SUPER_ADMIN": "ዋና አስተዳዳሪ"
+        },
+        "empty": "ተጠቃሚ አልተገኘም",
+        "emptyBody": "ሌላ ስም፣ ኢሜይል ወይም ማጣሪያ ይሞክሩ።",
+        "deleted": "የተሰረዘ",
+        "communitiesCount": "{count, plural, =0 {ማህበረሰብ የለም} other {# ማህበረሰቦች}}",
+        "lastSeen": "ለመጨረሻ ጊዜ የታየው",
+        "detailTitle": "ተጠቃሚ",
+        "emailVerified": "ኢሜይል ተረጋግጧል",
+        "emailUnverified": "ኢሜይል አልተረጋገጠም",
+        "phoneVerified": "ስልክ ተረጋግጧል",
+        "phoneUnverified": "ስልክ አልተረጋገጠም",
+        "stats": {
+          "borrowed": "የተዋሰው",
+          "lent": "ያዋሰው",
+          "listings": "ንቁ ዝርዝሮች",
+          "reports": "በእሱ ላይ ያሉ ሪፖርቶች",
+          "rating": "ደረጃ",
+          "reviews": "{count, plural, =0 {ግምገማ የለም} other {# ግምገማዎች}}"
+        },
+        "memberships": "ማህበረሰቦች",
+        "noMemberships": "የየትኛውም ማህበረሰብ አባል አይደለም።",
+        "communityRole": {
+          "MEMBER": "አባል",
+          "MODERATOR": "አወያይ",
+          "ADMIN": "አስተዳዳሪ"
+        },
+        "joined": "የተቀላቀለው",
+        "isYou": "ይህ የእርስዎ መለያ ነው። ሌላ ዋና አስተዳዳሪ ብቻ ሊቀይረው ይችላል።",
+        "reason": "ምክንያት (በእንቅስቃሴ መዝገቡ ይቀመጣል)",
+        "actions": {
+          "reactivate": "እንደገና አንቃ",
+          "suspend": "አግድ",
+          "ban": "ከልክል",
+          "promote": "ዋና አስተዳዳሪ አድርግ",
+          "demote": "ዋና አስተዳዳሪነትን አንሳ"
+        },
+        "confirm": {
+          "reactivate": {
+            "title": "{name}ን እንደገና ይንቁ?",
+            "body": "እንደገና ገብተው LendLoopን መጠቀም ይችላሉ።"
+          },
+          "suspend": {
+            "title": "{name}ን ያግዱ?",
+            "body": "ከሁሉም መሣሪያዎች ይወጣሉ፤ እንደገና እስኪነቁ ድረስ መግባት አይችሉም።"
+          },
+          "ban": {
+            "title": "{name}ን ይከልክሉ?",
+            "body": "ለከባድ ጥሰት የሚሰጥ ቋሚ እገዳ ነው። ከሁሉም መሣሪያዎች ይወጣሉ።"
+          },
+          "promote": {
+            "title": "{name}ን ዋና አስተዳዳሪ ያድርጉ?",
+            "body": "ሁሉንም ማህበረሰቦች፣ ተጠቃሚዎችና ቅንብሮች ማስተዳደር ይችላሉ።"
+          },
+          "demote": {
+            "title": "ከ{name} ዋና አስተዳዳሪነትን ያንሱ?",
+            "body": "የማህበረሰብ ሚናቸውን ይይዛሉ፤ የመድረክ ፈቃድ ግን ያጣሉ።"
+          }
+        },
+        "done": {
+          "reactivate": "{name} እንደገና ንቁ ነው",
+          "suspend": "{name} ታግዷል",
+          "ban": "{name} ተከልክሏል",
+          "promote": "{name} አሁን ዋና አስተዳዳሪ ነው",
+          "demote": "{name} ከአሁን በኋላ ዋና አስተዳዳሪ አይደለም"
+        }
+      },
+      "communities": {
+        "metaTitle": "ማህበረሰቦች",
+        "title": "ማህበረሰቦች",
+        "subtitle": "በLendLoop ያሉ ሁሉም ሰፈሮች በአንድ እይታ።",
+        "create": "ማህበረሰብ ፍጠር",
+        "empty": "እስካሁን ማህበረሰብ የለም",
+        "emptyBody": "አባላትን መጋበዝ ለመጀመር የመጀመሪያውን ሰፈር ይፍጠሩ።",
+        "members": "አባላት",
+        "pending": "በመጠባበቅ",
+        "listings": "ዝርዝሮች",
+        "openLoans": "ክፍት ብድሮች",
+        "openReports": "ሪፖርቶች",
+        "created": "የተፈጠረው",
+        "activeLabel": "{name} ንቁ ነው",
+        "openConsole": "አስተዳደሩን ክፈት",
+        "activateTitle": "{name}ን ያንቁ?",
+        "deactivateTitle": "{name}ን ያቦዝኑ?",
+        "activateBody": "አባላት ሊጠቀሙበት ይችላሉ፤ አዲስ ጎረቤቶችም እንደገና ማመልከት ይችላሉ።",
+        "deactivateBody": "አዲስ ማመልከቻዎች ይቆማሉ። ያለው መረጃ ደህንነቱ ተጠብቆ ይቆያል፤ በማንኛውም ጊዜ መልሰው ማንቃት ይችላሉ።",
+        "activate": "አንቃ",
+        "deactivate": "አቦዝን",
+        "activated": "{name} ንቁ ነው",
+        "deactivated": "{name} ቦዝኗል",
+        "form": {
+          "title": "ማህበረሰብ ይፍጠሩ",
+          "description": "የራሱ አባላት፣ ዝርዝሮችና አስተዳዳሪዎች ያሉት ሰፈር።",
+          "name": "ስም",
+          "namePlaceholder": "ለምሳሌ Bole Neighbors",
+          "slug": "የድር አድራሻ",
+          "slugHint": "ትንሽ የእንግሊዝኛ ፊደላት፣ ቁጥሮችና ሰረዝ። በኋላ መቀየር አይቻልም።",
+          "slugTaken": "ይህ አድራሻ በሌላ ማህበረሰብ ተይዟል።",
+          "slugPattern": "ትንሽ የእንግሊዝኛ ፊደላት፣ ቁጥሮችና ነጠላ ሰረዝ ብቻ ይጠቀሙ።",
+          "city": "ከተማ",
+          "descriptionLabel": "መግለጫ",
+          "requireInviteCode": "ለማመልከት የግብዣ ኮድ ይጠየቅ",
+          "submit": "ማህበረሰብ ፍጠር",
+          "created": "{name} ተፈጥሯል"
+        }
+      },
+      "catalog": {
+        "metaTitle": "ካታሎግ",
+        "title": "ካታሎግ",
+        "subtitle": "ሁሉም ማህበረሰቦች የሚጀምሩባቸው ምድቦችና የዕቃ አብነቶች።",
+        "tabs": {
+          "categories": "ምድቦች",
+          "items": "የካታሎግ ዕቃዎች"
+        },
+        "categories": {
+          "count": "{count, plural, one {# ምድብ} other {# ምድቦች}}",
+          "create": "አዲስ ምድብ",
+          "empty": "እስካሁን ምድብ የለም",
+          "order": "ቅደም ተከተል {order}",
+          "scope": {
+            "RENTAL": "ኪራይ",
+            "SHARE": "ማጋራት",
+            "BOTH": "ሁለቱም"
+          },
+          "activeLabel": "{name} ንቁ ነው",
+          "edit": "አስተካክል",
+          "editLabel": "{name}ን አስተካክል",
+          "enabled": "{name} ይታያል",
+          "disabled": "{name} ተደብቋል",
+          "toggleFailed": "መቀየር አልተቻለም። እንደገና ይሞክሩ።",
+          "saved": "{name} ተቀምጧል",
+          "createTitle": "አዲስ ምድብ",
+          "editTitle": "ምድብ አስተካክል"
+        },
+        "items": {
+          "search": "ዕቃዎችን ፈልግ",
+          "categoryFilter": "በምድብ አጣራ",
+          "allCategories": "ሁሉም ምድቦች",
+          "create": "አዲስ ዕቃ",
+          "empty": "የሚዛመድ ዕቃ የለም",
+          "noPrice": "የተጠቆመ ዋጋ የለም",
+          "activeLabel": "{name} ንቁ ነው",
+          "edit": "አስተካክል",
+          "editLabel": "{name}ን አስተካክል",
+          "enabled": "{name} ይታያል",
+          "disabled": "{name} ተደብቋል",
+          "toggleFailed": "መቀየር አልተቻለም። እንደገና ይሞክሩ።",
+          "saved": "{name} ተቀምጧል",
+          "createTitle": "አዲስ የካታሎግ ዕቃ",
+          "editTitle": "የካታሎግ ዕቃ አስተካክል"
+        },
+        "form": {
+          "slug": "መለያ ስም (slug)",
+          "slugHint": "ትንሽ የእንግሊዝኛ ፊደላት፣ ቁጥሮችና ሰረዝ። በኋላ መቀየር አይቻልም።",
+          "slugTaken": "ይህ መለያ ስም ተይዟል።",
+          "scope": "የሚውለው ለ",
+          "parent": "ዋና ምድብ",
+          "noParent": "የለም (ዋና ደረጃ)",
+          "enName": "የእንግሊዝኛ ስም",
+          "amName": "የአማርኛ ስም",
+          "enDescription": "የእንግሊዝኛ መግለጫ",
+          "amDescription": "የአማርኛ መግለጫ",
+          "icon": "ምልክት",
+          "iconHint": "የLucide ምልክት ስም፣ ለምሳሌ hammer",
+          "sortOrder": "ቅደም ተከተል",
+          "category": "ምድብ",
+          "pickCategory": "ምድብ ይምረጡ",
+          "suggestedPrice": "የተጠቆመ ዋጋ",
+          "hasPrice": "ዋጋ ጠቁም",
+          "amount": "መጠን",
+          "amountInvalid": "ከዜሮ በላይ መጠን ያስገቡ።",
+          "currency": "ገንዘብ",
+          "period": "በ"
+        },
+        "period": {
+          "HOUR": "ሰዓት",
+          "DAY": "ቀን",
+          "WEEK": "ሳምንት"
+        }
+      },
+      "settings": {
+        "metaTitle": "ቅንብሮች",
+        "title": "የመድረክ ቅንብሮች",
+        "subtitle": "በድር እና በሞባይል መተግበሪያዎች ወዲያውኑ ይታያሉ።",
+        "saved": "ቅንብሩ ተቀምጧል",
+        "lastChanged": "ለመጨረሻ ጊዜ የቀየረው {name}",
+        "neverChanged": "ነባሪውን እሴት በመጠቀም ላይ",
+        "maintenance": {
+          "title": "የጥገና ማስታወቂያ",
+          "body": "ስለታቀደ መቋረጥ ወይም ችግር ሁሉንም ያሳውቁ።",
+          "enabled": "ማስታወቂያውን አሳይ",
+          "messageEn": "መልዕክት (እንግሊዝኛ)",
+          "messageAm": "መልዕክት (አማርኛ)",
+          "enRequired": "የእንግሊዝኛውን መልዕክትም ያክሉ።",
+          "placeholder": "ለምሳሌ LendLoop እሁድ ከሌሊቱ 8–10 ሰዓት አይሰራም።"
+        },
+        "support": {
+          "title": "የድጋፍ አድራሻ",
+          "body": "አባላት ለእርዳታ እርስዎን የሚያገኙበት።",
+          "email": "የድጋፍ ኢሜይል",
+          "phone": "የድጋፍ ስልክ",
+          "phoneHint": "ዓለም አቀፍ ቅርጸት፣ ለምሳሌ +251911234567"
+        },
+        "version": {
+          "title": "ዝቅተኛው የመተግበሪያ ስሪት",
+          "body": "የቆዩ የሞባይል መተግበሪያዎች እንዲያዘምኑ ይጠየቃሉ።",
+          "ios": "iOS",
+          "android": "Android",
+          "hint": "ቅርጸት፦ 1.2.3"
+        }
+      },
+      "activity": {
+        "metaTitle": "እንቅስቃሴ",
+        "title": "የእንቅስቃሴ መዝገብ",
+        "subtitle": "በመድረኩ ማን ምን እንደቀየረ።",
+        "actionFilter": "በዓይነት አጣራ",
+        "allActions": "ሁሉም እንቅስቃሴዎች",
+        "groups": {
+          "user": "ተጠቃሚዎች",
+          "setting": "ቅንብሮች",
+          "community": "ማህበረሰቦች",
+          "membership": "አባልነቶች",
+          "invite_code": "የግብዣ ኮዶች",
+          "report": "ሪፖርቶች",
+          "loan": "ብድሮች",
+          "category": "ምድቦች",
+          "catalog_item": "የካታሎግ ዕቃዎች",
+          "listing": "ዝርዝሮች",
+          "payment": "ክፍያዎች",
+          "auth": "መግቢያና ደህንነት",
+          "share_post": "የማጋሪያ ልጥፎች"
+        },
+        "communityFilter": "በማህበረሰብ አጣራ",
+        "allCommunities": "ሁሉም ማህበረሰቦች",
+        "empty": "እስካሁን ምንም የለም",
+        "emptyBody": "አስተዳዳሪዎች የሚያደርጓቸው ለውጦች እዚህ ይታያሉ።",
+        "system": "ሲስተም",
+        "actions": {
+          "user_updated": "የተጠቃሚ መለያ ተቀይሯል",
+          "setting_updated": "የመድረክ ቅንብር ተቀይሯል",
+          "community_created": "ማህበረሰብ ተፈጥሯል",
+          "community_updated": "ማህበረሰብ ተሻሽሏል",
+          "invite_code_created": "የግብዣ ኮድ ተፈጥሯል",
+          "invite_code_revoked": "የግብዣ ኮድ ተሰርዟል",
+          "membership_applied": "ለመቀላቀል አመልክቷል",
+          "membership_reapplied": "እንደገና አመልክቷል",
+          "membership_left": "ከማህበረሰቡ ወጥቷል",
+          "membership_approved": "አባል ጸድቋል",
+          "membership_rejected": "ማመልከቻ ውድቅ ተደርጓል",
+          "membership_suspended": "አባል ታግዷል",
+          "membership_reinstated": "አባል ተመልሷል",
+          "membership_role_changed": "የአባል ሚና ተቀይሯል",
+          "report_resolved": "ሪፖርት ተፈቷል",
+          "report_dismissed": "ሪፖርት ውድቅ ተደርጓል",
+          "message_removed": "መልዕክት ተወግዷል",
+          "review_removed": "ግምገማ ተወግዷል",
+          "share_post_removed": "የማጋሪያ ልጥፍ ተወግዷል",
+          "listing_removed": "ዝርዝር ተወግዷል",
+          "loan_dispute_resolved": "ክርክር ተፈቷል",
+          "category_created": "ምድብ ተፈጥሯል",
+          "category_updated": "ምድብ ተሻሽሏል",
+          "catalog_item_created": "የካታሎግ ዕቃ ተፈጥሯል",
+          "catalog_item_updated": "የካታሎግ ዕቃ ተሻሽሏል",
+          "auth_password_changed": "የይለፍ ቃል ተቀይሯል",
+          "auth_password_reset": "የይለፍ ቃል ዳግም ተጀምሯል",
+          "auth_verified": "መለያ ተረጋግጧል",
+          "listing_moderated": "ዝርዝር በአወያይ ቆሟል ወይም ተቀምጧል",
+          "payment_recorded": "ክፍያ ተመዝግቧል",
+          "payment_refunded": "ክፍያ ተመልሷል",
+          "payment_waived": "ክፍያ ተትቷል",
+          "share_post_closed_by_moderator": "የማጋሪያ ልጥፍ በአወያይ ተዘግቷል"
+        }
+      }
+    }
   }
 }
