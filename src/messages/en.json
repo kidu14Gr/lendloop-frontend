@@ -35,11 +35,17 @@
     },
     "eyebrow": "Made for Ethiopian neighborhoods",
     "headline": "Borrow it from a neighbor.",
-    "highlight": ["neighbor."],
+    "highlight": [
+      "neighbor."
+    ],
     "subheadline": "Rent a drill for the weekend, borrow a big pot for the holidays, or lend your chairs for a celebration — all with the people next door.",
     "cta": "Join your neighborhood",
     "ctaSecondary": "See how it works",
-    "trustLine": ["Verified neighbors", "English & አማርኛ", "Free to share"],
+    "trustLine": [
+      "Verified neighbors",
+      "English & አማርኛ",
+      "Free to share"
+    ],
     "items": {
       "drill": "Drill",
       "tent": "Event tent",
@@ -173,7 +179,7 @@
         },
         {
           "q": "How do payments work?",
-          "a": "For now you pay the owner directly, in cash or by mobile money, and they record it in the app. Online payments are coming later."
+          "a": "Pay right in the app with Telebirr, CBE Birr, chapa or your bank card. The amount is shown before you request and confirmed when the owner approves, so there are no surprises. Prefer cash? You can still pay the owner in person and they mark it as paid."
         },
         {
           "q": "Who can join my neighborhood?",
