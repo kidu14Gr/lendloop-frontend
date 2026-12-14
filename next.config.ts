@@ -6,6 +6,8 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 const nextConfig: NextConfig = {
   // The Playwright suite builds into its own folder so it never clashes with `next dev`.
   distDir: process.env.NEXT_DIST_DIR || '.next',
+  // Self-contained server bundle for the Docker image (see Dockerfile).
+  output: 'standalone',
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
