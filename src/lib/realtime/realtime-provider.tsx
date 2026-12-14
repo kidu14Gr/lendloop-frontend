@@ -27,7 +27,7 @@ export function RealtimeProvider() {
   useEffect(() => {
     if (!isSignedIn) return;
     return openEventStream({
-      url: `${env.NEXT_PUBLIC_API_URL}/api/v1/events`,
+      url: `${env.NEXT_PUBLIC_REALTIME_URL ?? env.NEXT_PUBLIC_API_URL}/api/v1/events`,
       getToken,
       onEvent: ({ type, data }) => {
         switch (type) {

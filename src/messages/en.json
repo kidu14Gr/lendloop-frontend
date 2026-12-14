@@ -35,17 +35,11 @@
     },
     "eyebrow": "Made for Ethiopian neighborhoods",
     "headline": "Borrow it from a neighbor.",
-    "highlight": [
-      "neighbor."
-    ],
+    "highlight": ["neighbor."],
     "subheadline": "Rent a drill for the weekend, borrow a big pot for the holidays, or lend your chairs for a celebration — all with the people next door.",
     "cta": "Join your neighborhood",
     "ctaSecondary": "See how it works",
-    "trustLine": [
-      "Verified neighbors",
-      "English & አማርኛ",
-      "Free to share"
-    ],
+    "trustLine": ["Verified neighbors", "English & አማርኛ", "Free to share"],
     "items": {
       "drill": "Drill",
       "tent": "Event tent",

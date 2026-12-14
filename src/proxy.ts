@@ -29,6 +29,6 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next internals, the service worker and static files.
-  matcher: ['/((?!_next|_vercel|sw\\.js|.*\\..*).*)'],
+  // Skip API calls proxied to the backend, Next internals, the service worker and static files.
+  matcher: ['/((?!api/|health/|_next|_vercel|sw\\.js|.*\\..*).*)'],
 };

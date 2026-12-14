@@ -38,9 +38,13 @@ jobs:
   # NEXT_PUBLIC_* values are baked in here, from repository variables.
   docker:
     name: Docker image
-    runs-on: ubuntu-latest
+    # Only for the VPS setup: on pull requests and when DEPLOY_ENABLED=true (Vercel builds its own).
+    if: github.event_name == 'pull_request' || vars.DEPLOY_ENABLED == 'true'
+    # Built natively for the server's CPU: Oracle Always Free is ARM (arm64, the default).
+    # For an x86 server set the repository variable SERVER_ARCH=amd64.
+    runs-on: ${{ vars.SERVER_ARCH == 'amd64' && 'ubuntu-latest' || 'ubuntu-24.04-arm' }}
     needs: verify
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: read
       packages: write
@@ -61,6 +65,7 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: .
+          platforms: linux/${{ vars.SERVER_ARCH || 'arm64' }}
           push: ${{ env.PUBLISH == 'true' }}
           tags: ${{ env.IMAGE }}:main,${{ env.IMAGE }}:${{ github.sha }}
           build-args: |
