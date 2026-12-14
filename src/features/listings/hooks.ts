@@ -125,7 +125,7 @@ export function useSaveListing(listingId?: string) {
   const queryClient = useQueryClient();
   const { communityId } = useCurrentCommunity();
   return useMutation({
-    mutationFn: async (input: ListingInput) => {
+    mutationFn: async (input: ListingInput | Pick<ListingInput, 'status'>) => {
       const result = listingId
         ? await api.PATCH(
             '/api/v1/communities/{communityId}/listings/{listingId}',

@@ -1,7 +1,8 @@
 'use client';
 
 import { KeyRound, Laptop, LogOut, Smartphone } from 'lucide-react';
-import { useFormatter, useNow, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
+import { useTimeAgo } from '@/lib/use-time-ago';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
@@ -48,8 +49,7 @@ function deviceLabel(userAgent: string | null): {
 /** Change password + signed-in devices. */
 export function SecuritySection({ hasPassword }: { hasPassword: boolean }) {
   const t = useTranslations('security');
-  const format = useFormatter();
-  const now = useNow({ updateInterval: 60_000 });
+  const timeAgo = useTimeAgo();
   const errorMessage = useErrorMessage();
   const sessions = useSessions();
   const revokeOthers = useRevokeOtherSessions();
@@ -154,7 +154,7 @@ export function SecuritySection({ hasPassword }: { hasPassword: boolean }) {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{device.label}</p>
                   <p className="truncate text-xs text-muted-foreground">
-                    {format.relativeTime(new Date(s.lastUsedAt), now)}
+                    {timeAgo(s.lastUsedAt)}
                     {s.ipAddress ? ` · ${s.ipAddress}` : ''}
                   </p>
                 </div>

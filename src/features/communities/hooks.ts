@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { unwrap } from '@/lib/api/errors';
+import { ApiError, unwrap } from '@/lib/api/errors';
 import { useApi } from '@/lib/api/use-api';
 import type { Community, Me, OwnMembership, Page } from './types';
 
@@ -82,5 +82,54 @@ export function useWithdrawApplication() {
         }),
       ),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.me }),
+  });
+}
+
+/**
+ * Proof of residence for a pending application (optional): signed upload URL,
+ * PUT the file to storage, then attach it. Replaces an earlier document.
+ */
+export function useUploadProof(communityId: string) {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (file: File) => {
+      const path = { communityId };
+      const upload = unwrap(
+        await api.POST(
+          '/api/v1/communities/{communityId}/memberships/me/proof/upload-url',
+          {
+            params: { path },
+            body: { contentType: file.type as never, contentLength: file.size },
+          },
+        ),
+      ) as unknown as {
+        key: string;
+        url: string;
+        headers: Record<string, string>;
+      };
+      // Browsers set Content-Length themselves.
+      const headers = Object.fromEntries(
+        Object.entries(upload.headers).filter(
+          ([name]) => name.toLowerCase() !== 'content-length',
+        ),
+      );
+      const put = await fetch(upload.url, {
+        method: 'PUT',
+        headers,
+        body: file,
+      });
+      if (!put.ok) throw new ApiError(put.status, { code: 'UPLOAD_FAILED' });
+      return unwrap(
+        await api.POST(
+          '/api/v1/communities/{communityId}/memberships/me/proof',
+          { params: { path }, body: { key: upload.key } },
+        ),
+      );
+    },
+    onSuccess: () =>
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.myMembership(communityId),
+      }),
   });
 }

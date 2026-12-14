@@ -36,6 +36,12 @@ export function PaymentsPanel({ loan }: { loan: LoanDetail }) {
   const [note, setNote] = useState('');
 
   if (total === 0) return null;
+  // Never went ahead and nothing changed hands: nothing to show.
+  if (
+    loan.status === 'REJECTED' ||
+    (loan.status === 'CANCELLED' && loan.amountPaidMinor === 0)
+  )
+    return null;
   const canRecord =
     loan.myRole === 'lender' &&
     RECORDABLE.includes(loan.status) &&
@@ -58,7 +64,9 @@ export function PaymentsPanel({ loan }: { loan: LoanDetail }) {
                 : 'secondary'
           }
         >
-          {t(`status.${loan.paymentStatus}`)}
+          {loan.status === 'REQUESTED'
+            ? t('afterApproval')
+            : t(`status.${loan.paymentStatus}`)}
         </Badge>
       </div>
       <dl className="grid grid-cols-2 gap-3 text-sm">

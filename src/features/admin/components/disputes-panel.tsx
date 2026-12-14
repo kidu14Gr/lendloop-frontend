@@ -8,6 +8,7 @@ import { EmptyState } from '@/components/common/empty-state';
 import { ErrorState } from '@/components/common/error-state';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { useCurrentCommunity } from '@/features/communities/use-current-community';
 import { cn } from '@/lib/utils';
 import { useAdminCommunity } from '../admin-community';
 import { ConsoleHeading } from '../console-shell';
@@ -57,6 +58,8 @@ function DisputeCard({ loan }: { loan: ModeratedLoan }) {
   const format = useFormatter();
   const { communityId } = useAdminCommunity();
   const resolve = useResolveDispute(communityId);
+  const { me } = useCurrentCommunity();
+  const isParty = me?.id === loan.borrower.id || me?.id === loan.lender.id;
   const [open, setOpen] = useState(false);
   const [outcome, setOutcome] = useState<'RETURNED' | 'CANCELLED'>('RETURNED');
   const money = (minor: number | null) =>
@@ -126,11 +129,29 @@ function DisputeCard({ loan }: { loan: ModeratedLoan }) {
         </div>
       </dl>
 
+      {loan.dispute && (
+        <div className="mt-4 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm">
+          <p className="text-xs text-muted-foreground">
+            {t('raisedBy', {
+              name: loan.dispute.raisedBy?.displayName ?? '—',
+              date: date(loan.dispute.raisedAt),
+            })}
+          </p>
+          {loan.dispute.reason && (
+            <p className="mt-1 whitespace-pre-line">“{loan.dispute.reason}”</p>
+          )}
+        </div>
+      )}
+
       <div className="mt-4">
-        <Button size="sm" onClick={() => setOpen(true)}>
-          <Scale />
-          {t('resolve')}
-        </Button>
+        {isParty ? (
+          <p className="text-sm text-muted-foreground">{t('ownDispute')}</p>
+        ) : (
+          <Button size="sm" onClick={() => setOpen(true)}>
+            <Scale />
+            {t('resolve')}
+          </Button>
+        )}
       </div>
 
       <ReasonDialog

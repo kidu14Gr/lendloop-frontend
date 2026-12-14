@@ -109,7 +109,13 @@ export function ListingForm({ listing }: { listing?: ListingDetail }) {
     };
     save.mutate(input, {
       onSuccess: (saved) => {
-        toast.success(listing ? t('updated') : t('created'));
+        toast.success(
+          listing
+            ? t('updated')
+            : status === 'DRAFT'
+              ? t('createdDraft')
+              : t('created'),
+        );
         router.push(`/rentals/${saved.id}`);
       },
       onError: (error) => toast.error(errorMessage(error)),

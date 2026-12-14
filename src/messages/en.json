@@ -328,7 +328,16 @@
       "body": "The admins of {name} will review your request soon. We’ll notify you as soon as you’re in.",
       "submitted": "Sent {date}",
       "withdraw": "Withdraw request",
-      "checking": "We check automatically — no need to refresh."
+      "checking": "We check automatically — no need to refresh.",
+      "proof": {
+        "title": "Add proof of residence (optional)",
+        "attached": "Proof of residence attached",
+        "hint": "A utility bill or rental contract helps the admins approve you faster. Photo or PDF, up to 10 MB. Only admins can see it.",
+        "add": "Upload",
+        "replace": "Replace",
+        "done": "Document attached",
+        "tooLarge": "That file is larger than 10 MB."
+      }
     },
     "rejected": {
       "title": "Your request wasn’t approved",
@@ -398,7 +407,9 @@
     "CATEGORY_INVALID_PARENT": "That parent category can't be used here.",
     "REPORT_DUPLICATE": "You already reported this.",
     "CANNOT_REPORT_SELF": "You can't report yourself.",
-    "REPORT_TARGET_NOT_FOUND": "We couldn't find what you're reporting."
+    "REPORT_TARGET_NOT_FOUND": "We couldn't find what you're reporting.",
+    "LOAN_OWN_DISPUTE": "You can't resolve a dispute on your own loan — another moderator has to.",
+    "REPORT_ABOUT_YOU": "This report is about your content — another moderator has to handle it."
   },
   "pricing": {
     "free": "Free",
@@ -477,6 +488,18 @@
       "tooLarge": "{name} is larger than 10 MB.",
       "cover": "Cover",
       "remove": "Remove photo"
+    },
+    "publish": "Publish listing",
+    "pause": "Pause listing",
+    "resume": "Resume listing",
+    "statusHint": {
+      "DRAFT": "This is a draft — only you can see it.",
+      "ACTIVE": "Neighbors can see and request this item.",
+      "PAUSED": "Paused — hidden from neighbors until you resume it."
+    },
+    "statusDone": {
+      "ACTIVE": "Listing is live!",
+      "PAUSED": "Listing paused."
     }
   },
   "listingForm": {
@@ -510,7 +533,8 @@
     "created": "Listing published! Add some photos.",
     "editTitle": "Edit listing",
     "createTitle": "List an item",
-    "createSubtitle": "Neighbors see the price before they ask."
+    "createSubtitle": "Neighbors see the price before they ask.",
+    "createdDraft": "Draft saved. Add photos, then publish it when you’re ready."
   },
   "loanStatus": {
     "REQUESTED": "Requested",
@@ -596,7 +620,8 @@
     "optional": "(optional)",
     "notePlaceholder": "e.g. telebirr, cash",
     "confirm": "Record payment",
-    "recorded": "Payment recorded"
+    "recorded": "Payment recorded",
+    "afterApproval": "Due after approval"
   },
   "reviews": {
     "yours": "Your review",
@@ -607,8 +632,8 @@
     "theirs": "{name}'s review of you"
   },
   "share": {
-    "need": "Needs",
-    "offer": "Offers",
+    "need": "Need",
+    "offer": "Offer",
     "title": "Neighbor Share",
     "subtitle": "The everyday give-and-take of a good neighborhood. Always free.",
     "searchPlaceholder": "Search posts…",
@@ -917,7 +942,8 @@
         "dismissTitle": "Dismiss this report?",
         "dismissBody": "Use this when nothing needs to change.",
         "dismissNote": "Note",
-        "dismissed": "Report dismissed"
+        "dismissed": "Report dismissed",
+        "aboutYou": "This report is about your content, so another moderator has to handle it."
       },
       "disputes": {
         "metaTitle": "Disputes",
@@ -954,7 +980,9 @@
         },
         "note": "Note for both neighbors",
         "confirm": "Confirm decision",
-        "resolved": "Dispute resolved"
+        "resolved": "Dispute resolved",
+        "raisedBy": "Reported by {name} · {date}",
+        "ownDispute": "You're part of this loan, so another moderator has to resolve it."
       },
       "invites": {
         "metaTitle": "Invite codes",
@@ -1047,10 +1075,12 @@
             "updated": "updated community settings"
           },
           "listing": {
-            "removed": "removed a listing"
+            "removed": "removed a listing",
+            "moderated": "changed a listing’s status"
           },
           "share_post": {
-            "removed": "removed a share post"
+            "removed": "removed a share post",
+            "closed_by_moderator": "closed a share post"
           },
           "message": {
             "removed": "removed a message"
@@ -1061,6 +1091,27 @@
           "category": {
             "created": "created a category",
             "updated": "updated a category"
+          },
+          "payment": {
+            "recorded": "recorded a payment",
+            "refunded": "refunded a payment",
+            "waived": "waived a fee"
+          },
+          "catalog_item": {
+            "created": "added a catalog item",
+            "updated": "updated a catalog item"
+          },
+          "setting": {
+            "updated": "changed a platform setting"
+          },
+          "user": {
+            "updated": "updated a user account"
+          },
+          "auth": {
+            "verified": "verified their account",
+            "password_changed": "changed their password",
+            "password_reset": "reset their password",
+            "session_revoked": "signed out a device"
           }
         }
       }
@@ -1392,5 +1443,50 @@
         }
       }
     }
+  },
+  "loanExtension": {
+    "title": "Need more time?",
+    "hint": "Due back {date}. Ask the owner if you need to keep it longer.",
+    "ask": "Ask for more time",
+    "change": "Change request",
+    "askedBorrower": "You asked {name} to keep it until {date}. Waiting for an answer.",
+    "askedLender": "{name} asks to keep it until {date}.",
+    "newTotal": "New total: {amount}",
+    "approve": "Approve new date",
+    "decline": "Keep current date",
+    "askTitle": "Ask for more time",
+    "askBody": "Pick a new return date. The owner approves or declines it.",
+    "until": "Keep it until",
+    "note": "Message to the owner",
+    "notePlaceholder": "Why do you need it longer?",
+    "optional": "(optional)",
+    "send": "Send request",
+    "sent": "Request sent to the owner",
+    "approved": "New due date approved",
+    "declined": "Extension declined",
+    "declineTitle": "Keep the current due date?",
+    "declineBody": "Let the borrower know why (optional).",
+    "reason": "Reason",
+    "event": {
+      "extension_requested": "More time requested",
+      "extension_approved": "Due date extended",
+      "extension_declined": "Extension declined"
+    },
+    "titleLender": "Extension request"
+  },
+  "report": {
+    "button": "Report",
+    "title": "Report to moderators",
+    "body": "Something wrong? Community moderators will review it. The other person won’t see who reported.",
+    "reason": "Reason",
+    "details": "What happened?",
+    "detailsPlaceholder": "Add details that help moderators understand",
+    "optional": "(optional)",
+    "send": "Send report",
+    "sent": "Thanks — moderators will take a look."
+  },
+  "maintenance": {
+    "default": "LendLoop will have planned maintenance soon.",
+    "dismiss": "Dismiss"
   }
 }

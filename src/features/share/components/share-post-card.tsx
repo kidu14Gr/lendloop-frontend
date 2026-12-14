@@ -1,7 +1,8 @@
 'use client';
 
 import { CalendarClock, MessageCircle } from 'lucide-react';
-import { useFormatter, useNow, useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
+import { useTimeAgo } from '@/lib/use-time-ago';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Link } from '@/i18n/navigation';
@@ -11,7 +12,7 @@ import type { SharePost } from '../types';
 export function SharePostCard({ post }: { post: SharePost }) {
   const t = useTranslations('share');
   const format = useFormatter();
-  const now = useNow({ updateInterval: 60_000 });
+  const timeAgo = useTimeAgo();
   const need = post.type === 'NEED';
   return (
     <Link
@@ -26,11 +27,16 @@ export function SharePostCard({ post }: { post: SharePost }) {
         )}
       />
       <div className="flex items-center justify-between gap-2">
-        <Badge variant={need ? 'default' : 'accent'}>
-          {t(need ? 'need' : 'offer')}
-        </Badge>
+        <span className="flex items-center gap-1.5">
+          <Badge variant={need ? 'default' : 'accent'}>
+            {t(need ? 'need' : 'offer')}
+          </Badge>
+          {post.status !== 'OPEN' && (
+            <Badge variant="outline">{t(`status.${post.status}`)}</Badge>
+          )}
+        </span>
         <span className="text-xs text-muted-foreground">
-          {format.relativeTime(new Date(post.createdAt), now)}
+          {timeAgo(post.createdAt)}
         </span>
       </div>
       <h3 className="line-clamp-2 text-lg leading-snug font-semibold">

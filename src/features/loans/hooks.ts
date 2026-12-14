@@ -95,6 +95,40 @@ export function useLoanAction(loanId: string) {
   });
 }
 
+/** Borrower asks for more time; lender approves or declines it. */
+export function useLoanExtension(loanId: string) {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (
+      input:
+        | { action: 'request'; endsAt: string; note?: string }
+        | { action: 'approve' }
+        | { action: 'decline'; reason?: string },
+    ) => {
+      const params = { params: { path: { loanId } } };
+      const result =
+        input.action === 'request'
+          ? await api.POST('/api/v1/loans/{loanId}/extension', {
+              ...params,
+              body: { endsAt: input.endsAt, note: input.note },
+            })
+          : input.action === 'approve'
+            ? await api.POST('/api/v1/loans/{loanId}/extension/approve', params)
+            : await api.POST('/api/v1/loans/{loanId}/extension/decline', {
+                ...params,
+                body: { reason: input.reason },
+              });
+      return unwrap(result) as unknown as LoanDetail;
+    },
+    onSuccess: (loan) => {
+      queryClient.setQueryData(['loans', 'detail', loanId], loan);
+      void queryClient.invalidateQueries({ queryKey: ['loans', 'list'] });
+      void queryClient.invalidateQueries({ queryKey: ['listings'] });
+    },
+  });
+}
+
 export function usePayments(loanId: string, enabled: boolean) {
   const api = useApi();
   return useQuery({

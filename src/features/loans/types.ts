@@ -48,6 +48,8 @@ export interface LoanDetail extends LoanSummary {
   pickedUpAt: string | null;
   returnedAt: string | null;
   cancelledAt: string | null;
+  /** Borrower asked to keep it longer; the lender approves or declines. */
+  extensionRequest: { endsAt: string; note: string | null } | null;
   counterpartPhone: string | null;
   events: {
     id: string;
@@ -55,6 +57,13 @@ export interface LoanDetail extends LoanSummary {
     toStatus: LoanStatus;
     actor: { id: string; displayName: string } | null;
     note: string | null;
+    /** null = status change. */
+    kind:
+      | 'extension_requested'
+      | 'extension_approved'
+      | 'extension_declined'
+      | null;
+    extendedTo: string | null;
     createdAt: string;
   }[];
   reviews: { mine: Review | null; theirs: Review | null };

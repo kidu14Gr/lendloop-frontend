@@ -14,6 +14,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { useErrorMessage } from '@/lib/api/use-error-message';
 import { cn } from '@/lib/utils';
 import { useLoan } from '../hooks';
+import { ExtensionPanel } from './extension-panel';
 import { LoanActions } from './loan-actions';
 import { LoanStatusBadge } from './loan-status-badge';
 import { PaymentsPanel } from './payments-panel';
@@ -22,6 +23,7 @@ import { ReviewPanel } from './review-panel';
 export function LoanDetailView({ loanId }: { loanId: string }) {
   const t = useTranslations('loans');
   const ts = useTranslations('loanStatus');
+  const te = useTranslations('loanExtension');
   const format = useFormatter();
   const router = useRouter();
   const errorMessage = useErrorMessage();
@@ -121,6 +123,7 @@ export function LoanDetailView({ loanId }: { loanId: string }) {
         <LoanActions loan={data} />
       </Reveal>
 
+      <ExtensionPanel loan={data} />
       <PaymentsPanel loan={data} />
       <ReviewPanel loan={data} />
 
@@ -137,7 +140,14 @@ export function LoanDetailView({ loanId }: { loanId: string }) {
                     : 'bg-muted-foreground/40',
                 )}
               />
-              <p className="font-medium">{ts(event.toStatus)}</p>
+              <p className="font-medium">
+                {event.kind ? te(`event.${event.kind}`) : ts(event.toStatus)}
+                {event.extendedTo &&
+                  ` → ${format.dateTime(new Date(event.extendedTo), {
+                    dateStyle: 'medium',
+                    timeStyle: 'short',
+                  })}`}
+              </p>
               <p className="text-sm text-muted-foreground">
                 {format.dateTime(new Date(event.createdAt), {
                   dateStyle: 'medium',

@@ -1,7 +1,8 @@
 'use client';
 
 import { Bell, BellRing, CheckCheck } from 'lucide-react';
-import { useFormatter, useNow, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
+import { useTimeAgo } from '@/lib/use-time-ago';
 import { toast } from 'sonner';
 import { EmptyState } from '@/components/common/empty-state';
 import { ErrorState } from '@/components/common/error-state';
@@ -15,8 +16,7 @@ import { useWebPush } from '../use-web-push';
 
 export function NotificationsList() {
   const t = useTranslations('notificationsPage');
-  const format = useFormatter();
-  const now = useNow({ updateInterval: 60_000 });
+  const timeAgo = useTimeAgo();
   const router = useRouter();
   const notifications = useNotifications();
   const markRead = useMarkNotificationRead();
@@ -105,7 +105,7 @@ export function NotificationsList() {
                     </span>
                   )}
                   <span className="mt-1 block text-xs text-muted-foreground">
-                    {format.relativeTime(new Date(n.createdAt), now)}
+                    {timeAgo(n.createdAt)}
                   </span>
                 </span>
               </button>

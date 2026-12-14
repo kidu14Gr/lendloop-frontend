@@ -2,7 +2,8 @@
 
 import type { LucideIcon } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-import { useFormatter, useNow, useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
+import { useTimeAgo } from '@/lib/use-time-ago';
 import { useState } from 'react';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -202,7 +203,7 @@ export function Person({
 /** "3 hours ago", with the exact time on hover. */
 export function TimeAgo({ value }: { value: string | null | undefined }) {
   const format = useFormatter();
-  const now = useNow({ updateInterval: 60_000 });
+  const timeAgo = useTimeAgo();
   if (!value) return <span>—</span>;
   const date = new Date(value);
   return (
@@ -210,7 +211,7 @@ export function TimeAgo({ value }: { value: string | null | undefined }) {
       dateTime={value}
       title={format.dateTime(date, { dateStyle: 'medium', timeStyle: 'short' })}
     >
-      {format.relativeTime(date, now)}
+      {timeAgo(date)}
     </time>
   );
 }

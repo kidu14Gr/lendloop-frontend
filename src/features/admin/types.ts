@@ -129,6 +129,12 @@ export interface ModeratedLoan {
   paymentStatus: 'NOT_REQUIRED' | 'PENDING' | 'PAID' | 'WAIVED' | 'REFUNDED';
   amountPaidMinor: number;
   createdAt: string;
+  /** Who reported the problem and why (latest dispute). */
+  dispute: {
+    reason: string | null;
+    raisedBy: { id: string; displayName: string } | null;
+    raisedAt: string;
+  } | null;
 }
 
 export interface AuditLogEntry {

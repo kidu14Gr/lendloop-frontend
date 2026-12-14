@@ -4,6 +4,7 @@ node_modules/
 # next.js
 .next/
 .next-e2e/
+.next-verify/
 out/
 next-env.d.ts
 

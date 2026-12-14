@@ -23,6 +23,7 @@ import { Textarea } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Spinner } from '@/components/ui/spinner';
 import { Link } from '@/i18n/navigation';
+import { ReportButton } from '@/features/reports/report-button';
 import { useErrorMessage } from '@/lib/api/use-error-message';
 import {
   useRespond,
@@ -200,6 +201,13 @@ export function SharePostView({ postId }: { postId: string }) {
           )}
           {!open && (
             <Badge variant="outline">{t(`status.${data.status}`)}</Badge>
+          )}
+          {!data.isMine && (
+            <ReportButton
+              targetType="SHARE_POST"
+              targetId={data.id}
+              className="ml-auto"
+            />
           )}
         </div>
         <h1 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">

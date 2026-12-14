@@ -9,6 +9,7 @@ import { ErrorState } from '@/components/common/error-state';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Segmented } from '@/components/ui/segmented';
+import { useCurrentCommunity } from '@/features/communities/use-current-community';
 import { useErrorMessage } from '@/lib/api/use-error-message';
 import { useAdminCommunity } from '../admin-community';
 import { ConsoleHeading } from '../console-shell';
@@ -105,7 +106,10 @@ function ReportCard({ report: r }: { report: ReportView }) {
   const action = useReportAction(communityId);
   const [dialog, setDialog] = useState<'resolve' | 'dismiss' | null>(null);
   const [removeContent, setRemoveContent] = useState(false);
+  const { me } = useCurrentCommunity();
   const open = r.status === 'OPEN' || r.status === 'REVIEWING';
+  // Reports about my own content go to another moderator.
+  const aboutMe = Boolean(me) && r.snapshot?.authorId === me?.id;
   const preview = snapshotPreview(r.snapshot);
   const rating = r.snapshot?.rating;
   const label = preview.title ?? t(`targets.${r.targetType}`);
@@ -170,7 +174,10 @@ function ReportCard({ report: r }: { report: ReportView }) {
         </div>
       )}
 
-      {open && (
+      {open && aboutMe && (
+        <p className="mt-4 text-sm text-muted-foreground">{t('aboutYou')}</p>
+      )}
+      {open && !aboutMe && (
         <div className="mt-4 flex flex-wrap gap-2">
           {r.status === 'OPEN' && (
             <Button

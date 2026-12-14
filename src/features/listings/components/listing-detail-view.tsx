@@ -5,7 +5,10 @@ import {
   CalendarX2,
   MapPin,
   Package,
+  Pause,
   Pencil,
+  Play,
+  Send,
   Trash2,
 } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
@@ -19,10 +22,16 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useCurrentCommunity } from '@/features/communities/use-current-community';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useErrorMessage } from '@/lib/api/use-error-message';
-import { useAvailability, useDeleteListing, useListing } from '../hooks';
+import {
+  useAvailability,
+  useDeleteListing,
+  useListing,
+  useSaveListing,
+} from '../hooks';
 import { PhotoGallery } from './photo-gallery';
 import { PhotoManager } from './photo-manager';
 import { RequestLoanCard } from './request-loan-card';
+import { ReportButton } from '@/features/reports/report-button';
 
 export function ListingDetailView({ listingId }: { listingId: string }) {
   const t = useTranslations('listing');
@@ -33,6 +42,7 @@ export function ListingDetailView({ listingId }: { listingId: string }) {
   const listing = useListing(listingId);
   const availability = useAvailability(listingId);
   const remove = useDeleteListing();
+  const save = useSaveListing(listingId);
 
   if (listing.isPending) {
     return (
@@ -49,6 +59,14 @@ export function ListingDetailView({ listingId }: { listingId: string }) {
 
   const data = listing.data;
   const isOwner = me?.id === data.owner.id;
+  const statusAction =
+    data.status === 'DRAFT'
+      ? { to: 'ACTIVE' as const, label: 'publish', icon: Send }
+      : data.status === 'ACTIVE'
+        ? { to: 'PAUSED' as const, label: 'pause', icon: Pause }
+        : data.status === 'PAUSED'
+          ? { to: 'ACTIVE' as const, label: 'resume', icon: Play }
+          : null;
   const unavailable = [
     ...(availability.data?.booked ?? []).map((b) => ({
       ...b,
@@ -188,6 +206,33 @@ export function ListingDetailView({ listingId }: { listingId: string }) {
                   <span className="sr-only sm:not-sr-only">{t('delete')}</span>
                 </Button>
               </div>
+              {statusAction && (
+                <div className="space-y-2 rounded-2xl border bg-card p-4">
+                  <p className="text-sm text-muted-foreground">
+                    {t(`statusHint.${data.status}`)}
+                  </p>
+                  <Button
+                    className="w-full"
+                    variant={
+                      statusAction.to === 'PAUSED' ? 'outline' : 'default'
+                    }
+                    disabled={save.isPending}
+                    onClick={() =>
+                      save.mutate(
+                        { status: statusAction.to },
+                        {
+                          onSuccess: () =>
+                            toast.success(t(`statusDone.${statusAction.to}`)),
+                          onError: (e) => toast.error(errorMessage(e)),
+                        },
+                      )
+                    }
+                  >
+                    <statusAction.icon />
+                    {t(statusAction.label)}
+                  </Button>
+                </div>
+              )}
               <PhotoManager listing={data} />
             </>
           ) : data.status === 'ACTIVE' ? (
@@ -196,6 +241,11 @@ export function ListingDetailView({ listingId }: { listingId: string }) {
             <p className="rounded-2xl border bg-card p-5 text-center text-muted-foreground">
               {t('notAvailable')}
             </p>
+          )}
+          {!isOwner && (
+            <div className="flex justify-end">
+              <ReportButton targetType="LISTING" targetId={data.id} />
+            </div>
           )}
         </aside>
       </div>

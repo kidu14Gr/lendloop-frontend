@@ -1,7 +1,8 @@
 'use client';
 
 import { HandHeart, MessagesSquare, Wrench } from 'lucide-react';
-import { useFormatter, useNow, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
+import { useTimeAgo } from '@/lib/use-time-ago';
 import { EmptyState } from '@/components/common/empty-state';
 import { ErrorState } from '@/components/common/error-state';
 import { Avatar } from '@/components/ui/avatar';
@@ -12,8 +13,7 @@ import { useConversations } from '../hooks';
 
 export function Inbox() {
   const t = useTranslations('chat');
-  const format = useFormatter();
-  const now = useNow({ updateInterval: 60_000 });
+  const timeAgo = useTimeAgo();
   const pathname = usePathname();
   const conversations = useConversations();
   const items = conversations.data?.pages.flatMap((p) => p.items) ?? [];
@@ -85,7 +85,7 @@ export function Inbox() {
                   </p>
                   {c.lastMessageAt && (
                     <span className="shrink-0 text-xs text-muted-foreground">
-                      {format.relativeTime(new Date(c.lastMessageAt), now)}
+                      {timeAgo(c.lastMessageAt)}
                     </span>
                   )}
                 </div>

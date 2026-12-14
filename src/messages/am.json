@@ -328,7 +328,16 @@
       "body": "የ{name} አስተዳዳሪዎች በቅርቡ ጥያቄዎን ይገመግማሉ። እንደተቀበሉ ወዲያውኑ እናሳውቅዎታለን።",
       "submitted": "የተላከው {date}",
       "withdraw": "ጥያቄውን ይሰርዙ",
-      "checking": "በራሳችን እንፈትሻለን — ገጹን ማደስ አያስፈልግም።"
+      "checking": "በራሳችን እንፈትሻለን — ገጹን ማደስ አያስፈልግም።",
+      "proof": {
+        "title": "የመኖሪያ ማረጋገጫ ያክሉ (አማራጭ)",
+        "attached": "የመኖሪያ ማረጋገጫ ተያይዟል",
+        "hint": "የመብራት/የውሃ ደረሰኝ ወይም የኪራይ ውል አስተዳዳሪዎች በፍጥነት እንዲያጸድቁዎት ይረዳል። ፎቶ ወይም PDF፣ እስከ 10 ሜባ። የሚያዩት አስተዳዳሪዎች ብቻ ናቸው።",
+        "add": "ይጫኑ",
+        "replace": "ይቀይሩ",
+        "done": "ሰነዱ ተያይዟል",
+        "tooLarge": "ፋይሉ ከ10 ሜባ ይበልጣል።"
+      }
     },
     "rejected": {
       "title": "ጥያቄዎ አልጸደቀም",
@@ -398,7 +407,9 @@
     "CATEGORY_INVALID_PARENT": "ይህ ዋና ምድብ እዚህ መጠቀም አይቻልም።",
     "REPORT_DUPLICATE": "ይህን አስቀድመው ሪፖርት አድርገዋል።",
     "CANNOT_REPORT_SELF": "ራስዎን ሪፖርት ማድረግ አይችሉም።",
-    "REPORT_TARGET_NOT_FOUND": "ሪፖርት የሚያደርጉትን ማግኘት አልቻልንም።"
+    "REPORT_TARGET_NOT_FOUND": "ሪፖርት የሚያደርጉትን ማግኘት አልቻልንም።",
+    "LOAN_OWN_DISPUTE": "በራስዎ ውሰት ላይ ያለ ክርክርን መፍታት አይችሉም — ሌላ አወያይ መፍታት አለበት።",
+    "REPORT_ABOUT_YOU": "ይህ ሪፖርት ስለ እርስዎ ይዘት ነው — ሌላ አወያይ መያዝ አለበት።"
   },
   "pricing": {
     "free": "ነጻ",
@@ -477,6 +488,18 @@
       "tooLarge": "{name} ከ10 MB በላይ ነው።",
       "cover": "ሽፋን",
       "remove": "ፎቶውን አስወግድ"
+    },
+    "publish": "ዝርዝሩን አትም",
+    "pause": "ዝርዝሩን አቁም",
+    "resume": "ዝርዝሩን ቀጥል",
+    "statusHint": {
+      "DRAFT": "ይህ ረቂቅ ነው — እርስዎ ብቻ ያዩታል።",
+      "ACTIVE": "ጎረቤቶች ይህን ዕቃ ማየትና መጠየቅ ይችላሉ።",
+      "PAUSED": "ቆሟል — እስኪቀጥሉት ድረስ ከጎረቤቶች ተደብቋል።"
+    },
+    "statusDone": {
+      "ACTIVE": "ዝርዝሩ ታትሟል!",
+      "PAUSED": "ዝርዝሩ ቆሟል።"
     }
   },
   "listingForm": {
@@ -510,7 +533,8 @@
     "created": "ዕቃው ታትሟል! ጥቂት ፎቶዎችን ይጨምሩ።",
     "editTitle": "ዕቃውን አስተካክል",
     "createTitle": "ዕቃ ይመዝግቡ",
-    "createSubtitle": "ጎረቤቶች ከመጠየቃቸው በፊት ዋጋውን ያያሉ።"
+    "createSubtitle": "ጎረቤቶች ከመጠየቃቸው በፊት ዋጋውን ያያሉ።",
+    "createdDraft": "ረቂቁ ተቀምጧል። ፎቶዎችን ያክሉ፣ ሲዘጋጁ ያትሙት።"
   },
   "loanStatus": {
     "REQUESTED": "ተጠይቋል",
@@ -596,7 +620,8 @@
     "optional": "(አማራጭ)",
     "notePlaceholder": "ለምሳሌ፦ ቴሌብር፣ ጥሬ ገንዘብ",
     "confirm": "ክፍያውን መዝግብ",
-    "recorded": "ክፍያው ተመዝግቧል"
+    "recorded": "ክፍያው ተመዝግቧል",
+    "afterApproval": "ከጸደቀ በኋላ የሚከፈል"
   },
   "reviews": {
     "yours": "የእርስዎ ግምገማ",
@@ -917,7 +942,8 @@
         "dismissTitle": "ይህን ሪፖርት ውድቅ ያደርጋሉ?",
         "dismissBody": "ምንም መቀየር ሳያስፈልግ ሲቀር ይጠቀሙበት።",
         "dismissNote": "ማስታወሻ",
-        "dismissed": "ሪፖርቱ ውድቅ ተደርጓል"
+        "dismissed": "ሪፖርቱ ውድቅ ተደርጓል",
+        "aboutYou": "ይህ ሪፖርት ስለ እርስዎ ይዘት ስለሆነ ሌላ አወያይ መያዝ አለበት።"
       },
       "disputes": {
         "metaTitle": "ክርክሮች",
@@ -954,7 +980,9 @@
         },
         "note": "ለሁለቱም ጎረቤቶች ማስታወሻ",
         "confirm": "ውሳኔውን አረጋግጥ",
-        "resolved": "ክርክሩ ተፈቷል"
+        "resolved": "ክርክሩ ተፈቷል",
+        "raisedBy": "ሪፖርት ያደረገው {name} · {date}",
+        "ownDispute": "እርስዎ የዚህ ውሰት አካል ስለሆኑ ሌላ አወያይ መፍታት አለበት።"
       },
       "invites": {
         "metaTitle": "የግብዣ ኮዶች",
@@ -1047,10 +1075,12 @@
             "updated": "የማህበረሰብ ቅንብሮችን አዘመነ"
           },
           "listing": {
-            "removed": "ዝርዝር አስወገደ"
+            "removed": "ዝርዝር አስወገደ",
+            "moderated": "የዝርዝር ሁኔታ ቀየሩ"
           },
           "share_post": {
-            "removed": "የማጋራት ልጥፍ አስወገደ"
+            "removed": "የማጋራት ልጥፍ አስወገደ",
+            "closed_by_moderator": "የማጋሪያ ልጥፍ ዘጉ"
           },
           "message": {
             "removed": "መልዕክት አስወገደ"
@@ -1061,6 +1091,27 @@
           "category": {
             "created": "ምድብ ፈጠረ",
             "updated": "ምድብ አዘመነ"
+          },
+          "payment": {
+            "recorded": "ክፍያ መዘገቡ",
+            "refunded": "ክፍያ መለሱ",
+            "waived": "ክፍያውን ተዉ"
+          },
+          "catalog_item": {
+            "created": "የካታሎግ ዕቃ አከሉ",
+            "updated": "የካታሎግ ዕቃ አዘመኑ"
+          },
+          "setting": {
+            "updated": "የመድረክ ቅንብር ቀየሩ"
+          },
+          "user": {
+            "updated": "የተጠቃሚ መለያ አዘመኑ"
+          },
+          "auth": {
+            "verified": "መለያቸውን አረጋገጡ",
+            "password_changed": "የይለፍ ቃላቸውን ቀየሩ",
+            "password_reset": "የይለፍ ቃላቸውን ዳግም አስጀመሩ",
+            "session_revoked": "ከአንድ መሣሪያ ወጡ"
           }
         }
       }
@@ -1392,5 +1443,50 @@
         }
       }
     }
+  },
+  "loanExtension": {
+    "title": "ተጨማሪ ጊዜ ይፈልጋሉ?",
+    "hint": "የሚመለስበት {date}። ረዘም ላለ ጊዜ ማቆየት ካስፈለገዎ ባለቤቱን ይጠይቁ።",
+    "ask": "ተጨማሪ ጊዜ ይጠይቁ",
+    "change": "ጥያቄውን ይቀይሩ",
+    "askedBorrower": "{name}ን እስከ {date} ለማቆየት ጠይቀዋል። መልስ በመጠበቅ ላይ።",
+    "askedLender": "{name} እስከ {date} ማቆየት ይፈልጋሉ።",
+    "newTotal": "አዲስ ጠቅላላ: {amount}",
+    "approve": "አዲሱን ቀን ያጽድቁ",
+    "decline": "የአሁኑን ቀን ይያዙ",
+    "askTitle": "ተጨማሪ ጊዜ ይጠይቁ",
+    "askBody": "አዲስ የመመለሻ ቀን ይምረጡ። ባለቤቱ ያጸድቃሉ ወይም ይከለክላሉ።",
+    "until": "እስከዚህ ድረስ ያቆዩ",
+    "note": "ለባለቤቱ መልዕክት",
+    "notePlaceholder": "ለምን ረዘም ያለ ጊዜ ያስፈልግዎታል?",
+    "optional": "(አማራጭ)",
+    "send": "ጥያቄ ይላኩ",
+    "sent": "ጥያቄው ለባለቤቱ ተልኳል",
+    "approved": "አዲሱ የመመለሻ ቀን ጸድቋል",
+    "declined": "ማራዘሚያው ተከልክሏል",
+    "declineTitle": "የአሁኑን የመመለሻ ቀን ይያዙ?",
+    "declineBody": "ምክንያቱን ለተበዳሪው ያሳውቁ (አማራጭ)።",
+    "reason": "ምክንያት",
+    "event": {
+      "extension_requested": "ተጨማሪ ጊዜ ተጠይቋል",
+      "extension_approved": "የመመለሻ ቀን ተራዝሟል",
+      "extension_declined": "ማራዘሚያው ተከልክሏል"
+    },
+    "titleLender": "የማራዘሚያ ጥያቄ"
+  },
+  "report": {
+    "button": "ሪፖርት",
+    "title": "ለአወያዮች ሪፖርት ያድርጉ",
+    "body": "ችግር አለ? የማህበረሰቡ አወያዮች ይመለከቱታል። ሌላው ሰው ማን ሪፖርት እንዳደረገ አያይም።",
+    "reason": "ምክንያት",
+    "details": "ምን ተፈጠረ?",
+    "detailsPlaceholder": "አወያዮች እንዲረዱ ዝርዝር ያክሉ",
+    "optional": "(አማራጭ)",
+    "send": "ሪፖርት ይላኩ",
+    "sent": "እናመሰግናለን — አወያዮች ይመለከቱታል።"
+  },
+  "maintenance": {
+    "default": "LendLoop በቅርቡ የታቀደ ጥገና ይኖረዋል።",
+    "dismiss": "ዝጋ"
   }
 }
