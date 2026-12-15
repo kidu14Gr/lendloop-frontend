@@ -33,6 +33,7 @@ export interface Conversation {
     avatarUrl: string | null;
   } | null;
   otherLastReadAt: string | null;
+  otherLastDeliveredAt: string | null;
   lastMessage: ChatMessage | null;
   lastMessageAt: string | null;
   unreadCount: number;

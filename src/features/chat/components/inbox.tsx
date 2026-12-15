@@ -10,6 +10,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { useConversations } from '../hooks';
+import { MessageStatus, messageStatus } from './message-status';
 
 export function Inbox() {
   const t = useTranslations('chat');
@@ -97,13 +98,25 @@ export function Inbox() {
                 <div className="flex items-center justify-between gap-2">
                   <p
                     className={cn(
-                      'truncate text-sm',
+                      'flex min-w-0 items-center gap-1 text-sm',
                       c.unreadCount
                         ? 'text-foreground'
                         : 'text-muted-foreground',
                     )}
                   >
-                    {preview}
+                    {c.lastMessage &&
+                      !c.lastMessage.deleted &&
+                      c.otherParticipant &&
+                      c.lastMessage.senderId !== c.otherParticipant.id && (
+                        <MessageStatus
+                          status={messageStatus(
+                            c.lastMessage.createdAt,
+                            c.otherLastDeliveredAt,
+                            c.otherLastReadAt,
+                          )}
+                        />
+                      )}
+                    <span className="truncate">{preview}</span>
                   </p>
                   {c.unreadCount > 0 && (
                     <span className="grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-primary px-1.5 text-[11px] font-bold text-primary-foreground">

@@ -1,6 +1,6 @@
 'use client';
 
-import { Bell, BellRing, CheckCheck } from 'lucide-react';
+import { Bell, BellRing, CheckCheck, Settings2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useTimeAgo } from '@/lib/use-time-ago';
 import { toast } from 'sonner';
@@ -9,7 +9,7 @@ import { ErrorState } from '@/components/common/error-state';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Spinner } from '@/components/ui/spinner';
-import { useRouter } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { useMarkNotificationRead, useNotifications } from '../hooks';
 import { useWebPush } from '../use-web-push';
@@ -28,17 +28,25 @@ export function NotificationsList() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-3xl font-bold tracking-tight">{t('title')}</h1>
-        {hasUnread && (
-          <Button
-            variant="ghost"
-            size="sm"
-            disabled={markRead.isPending}
-            onClick={() => markRead.mutate('all')}
-          >
-            <CheckCheck />
-            {t('markAll')}
+        <div className="flex items-center gap-1">
+          {hasUnread && (
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={markRead.isPending}
+              onClick={() => markRead.mutate('all')}
+            >
+              <CheckCheck />
+              {t('markAll')}
+            </Button>
+          )}
+          <Button variant="ghost" size="sm" asChild>
+            <Link href="/profile#notifications">
+              <Settings2 />
+              {t('settings')}
+            </Link>
           </Button>
-        )}
+        </div>
       </div>
 
       {push.available && !push.subscribed && (

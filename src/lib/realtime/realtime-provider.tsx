@@ -13,6 +13,7 @@ interface NotificationEvent {
   title: string;
   body: string;
   path: string;
+  data?: { conversationId?: string };
 }
 
 /**
@@ -41,15 +42,31 @@ export function RealtimeProvider() {
             break;
           }
           case 'conversation.read':
+          case 'conversation.delivered':
           case 'conversation.created':
             void queryClient.invalidateQueries({ queryKey: ['conversations'] });
             break;
           case 'share.response.updated':
             void queryClient.invalidateQueries({ queryKey: ['share'] });
             break;
+          case 'notifications.read': {
+            // Read on this or another device: update the bell right away.
+            const { unread } = data as { unread: number };
+            queryClient.setQueryData(['notifications', 'unread'], { unread });
+            void queryClient.invalidateQueries({
+              queryKey: ['notifications', 'list'],
+            });
+            break;
+          }
           case 'notification.created': {
             const n = data as NotificationEvent;
             void queryClient.invalidateQueries({ queryKey: ['notifications'] });
+            if (n.type === 'chat.message') {
+              // Already looking at that chat: it gets marked read, no pop-up.
+              const id = n.data?.conversationId;
+              if (id && window.location.pathname.endsWith(`/messages/${id}`))
+                break;
+            }
             // Most notifications mean something changed in loans, share or membership.
             if (n.type.startsWith('loan.') || n.type.startsWith('payment.')) {
               void queryClient.invalidateQueries({ queryKey: ['loans'] });

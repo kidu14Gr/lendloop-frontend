@@ -9,7 +9,11 @@ import {
 import { unwrap } from '@/lib/api/errors';
 import { useApi } from '@/lib/api/use-api';
 import type { Page } from '../communities/types';
-import type { AppNotification } from './types';
+import type {
+  AppNotification,
+  NotificationPreferences,
+  PreferencesChange,
+} from './types';
 
 export function useUnreadNotifications() {
   const api = useApi();
@@ -52,5 +56,57 @@ export function useMarkNotificationRead() {
           ),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: ['notifications'] }),
+  });
+}
+
+const PREFS_KEY = ['notification-preferences'];
+
+export function useNotificationPreferences() {
+  const api = useApi();
+  return useQuery({
+    queryKey: PREFS_KEY,
+    queryFn: async () =>
+      unwrap(
+        await api.GET('/api/v1/me/notification-preferences'),
+      ) as unknown as NotificationPreferences,
+  });
+}
+
+/** Saves a change and shows it immediately (rolled back if saving fails). */
+export function useUpdateNotificationPreferences() {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (change: PreferencesChange) =>
+      unwrap(
+        await api.PATCH('/api/v1/me/notification-preferences', {
+          body: change,
+        }),
+      ) as unknown as NotificationPreferences,
+    onMutate: async (change) => {
+      await queryClient.cancelQueries({ queryKey: PREFS_KEY });
+      const previous =
+        queryClient.getQueryData<NotificationPreferences>(PREFS_KEY);
+      if (previous) {
+        queryClient.setQueryData<NotificationPreferences>(PREFS_KEY, {
+          channels: { ...previous.channels, ...change.channels },
+          categories: previous.categories.map((c) => ({
+            ...c,
+            enabled: { ...c.enabled, ...change.categories?.[c.key] },
+          })),
+        });
+      }
+      return { previous };
+    },
+    onError: (_error, _change, context) => {
+      if (context?.previous)
+        queryClient.setQueryData(PREFS_KEY, context.previous);
+    },
+    onSuccess: (saved, change) => {
+      queryClient.setQueryData(PREFS_KEY, saved);
+      // The email master switch is also `emailNotifications` on /me.
+      if (change.channels?.email !== undefined)
+        void queryClient.invalidateQueries({ queryKey: ['me'] });
+    },
   });
 }

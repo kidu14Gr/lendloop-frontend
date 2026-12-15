@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowLeft, CheckCheck, SendHorizontal } from 'lucide-react';
+import { ArrowLeft, SendHorizontal } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -20,6 +20,7 @@ import {
   useMessages,
   useSendMessage,
 } from '../hooks';
+import { MessageStatus, messageStatus } from './message-status';
 
 export function ConversationView({
   conversationId,
@@ -73,10 +74,8 @@ export function ConversationView({
     );
   const other = conversation.data?.otherParticipant;
   const context = conversation.data?.context;
-  const otherReadAt = conversation.data?.otherLastReadAt
-    ? new Date(conversation.data.otherLastReadAt)
-    : null;
-  const lastMine = [...ordered].reverse().find((m) => m.senderId === me?.id);
+  const otherReadAt = conversation.data?.otherLastReadAt;
+  const otherDeliveredAt = conversation.data?.otherLastDeliveredAt;
 
   return (
     <>
@@ -176,23 +175,26 @@ export function ConversationView({
                         {message.deleted ? t('deletedMessage') : message.body}
                         <span
                           className={cn(
-                            'mt-0.5 block text-right text-[10px]',
-                            mine ? 'opacity-75' : 'text-muted-foreground',
+                            'mt-0.5 flex items-center justify-end gap-1 text-[10px]',
+                            !mine && 'text-muted-foreground',
                           )}
                         >
-                          {format.dateTime(date, { timeStyle: 'short' })}
+                          <span className={cn(mine && 'opacity-75')}>
+                            {format.dateTime(date, { timeStyle: 'short' })}
+                          </span>
+                          {mine && !message.deleted && (
+                            <MessageStatus
+                              onBubble
+                              status={messageStatus(
+                                message.createdAt,
+                                otherDeliveredAt,
+                                otherReadAt,
+                              )}
+                            />
+                          )}
                         </span>
                       </div>
                     </div>
-                    {mine &&
-                      message.id === lastMine?.id &&
-                      otherReadAt &&
-                      otherReadAt >= date && (
-                        <p className="mt-0.5 flex items-center justify-end gap-1 text-[11px] text-muted-foreground">
-                          <CheckCheck className="size-3.5 text-accent" />
-                          {t('seen')}
-                        </p>
-                      )}
                   </motion.li>
                 );
               })}

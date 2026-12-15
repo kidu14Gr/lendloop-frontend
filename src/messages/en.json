@@ -711,7 +711,12 @@
     "seen": "Seen",
     "placeholder": "Write a message…",
     "send": "Send",
-    "pick": "Choose a conversation"
+    "pick": "Choose a conversation",
+    "status": {
+      "sent": "Sent",
+      "delivered": "Delivered",
+      "read": "Read"
+    }
   },
   "notificationsPage": {
     "title": "Notifications",
@@ -722,7 +727,78 @@
     "pushEnable": "Turn on",
     "empty": "You're all caught up",
     "emptyBody": "Requests, approvals and replies will show up here.",
-    "more": "Load more"
+    "more": "Load more",
+    "settings": "Notification settings"
+  },
+  "notificationSettings": {
+    "title": "Notifications",
+    "subtitle": "Choose how LendLoop reaches you and what it tells you about.",
+    "saved": "Saved",
+    "whatTitle": "What to notify me about",
+    "notAvailable": "Not available for this",
+    "masterOffHint": "Switches are greyed out where the whole channel is off above.",
+    "channels": {
+      "inApp": {
+        "title": "In-app",
+        "short": "In-app",
+        "hint": "The bell and live pop-ups while you use LendLoop."
+      },
+      "push": {
+        "title": "Push",
+        "short": "Push",
+        "hint": "Alerts on your phone and in this browser, even when LendLoop is closed."
+      },
+      "email": {
+        "title": "Email",
+        "short": "Email",
+        "hint": "Sent to your email address. Chat emails only if you haven't read the message."
+      }
+    },
+    "push": {
+      "enableBrowser": "Turn on for this browser",
+      "browserActive": "On for this browser",
+      "browserOn": "Browser notifications are on",
+      "browserFailed": "Couldn't turn on browser notifications.",
+      "blocked": "Notifications are blocked in your browser settings."
+    },
+    "categories": {
+      "messages": {
+        "title": "Messages",
+        "hint": "New chat messages from neighbors."
+      },
+      "rentals": {
+        "title": "Rental requests & updates",
+        "hint": "Requests, approvals, cancellations, returns and extensions."
+      },
+      "reminders": {
+        "title": "Return reminders",
+        "hint": "When something is due back soon or overdue."
+      },
+      "payments": {
+        "title": "Payments",
+        "hint": "When a payment is recorded on your rental."
+      },
+      "share": {
+        "title": "Neighbor Share",
+        "hint": "Responses to your posts and accepted offers."
+      },
+      "community": {
+        "title": "New in your community",
+        "hint": "When neighbors list something for rent or post a need or offer."
+      },
+      "disputes": {
+        "title": "Problems & reports",
+        "hint": "Disputes on your rentals and updates on reports you sent."
+      },
+      "membership": {
+        "title": "Membership",
+        "hint": "When your request to join is approved or declined."
+      },
+      "moderation": {
+        "title": "Moderation",
+        "hint": "New join requests and reports to review (moderators)."
+      }
+    }
   },
   "profile": {
     "roles": {

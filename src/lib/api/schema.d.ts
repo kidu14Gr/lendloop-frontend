@@ -13,7 +13,7 @@ export interface paths {
         };
         /**
          * Live event stream (Server-Sent Events)
-         * @description Keep one open per signed-in app. Events: `message.created`, `message.deleted`, `conversation.read`, `conversation.created`, plus `ping` every 25 s. Send the access token in the Authorization header (the web app reads the stream with fetch; Expo: react-native-sse). Reconnect with a fresh token when it closes.
+         * @description Keep one open per signed-in app. Events: `message.created`, `message.deleted`, `conversation.read`, `conversation.delivered`, `conversation.created`, `notification.created`, `notifications.read`, plus `ping` every 25 s. Send the access token in the Authorization header (the web app reads the stream with fetch; Expo: react-native-sse). Reconnect with a fresh token when it closes.
          */
         get: operations["RealtimeController_stream_v1"];
         put?: never;
@@ -1507,6 +1507,30 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/notification-preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My notification settings
+         * @description Master switches per channel (inApp, push, email) and, per category, a switch per channel. `available` says which channels a category can use at all.
+         */
+        get: operations["NotificationsController_preferences_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Change notification settings
+         * @description Send only what changes, e.g. { channels: { push: false } } or { categories: { rentals: { email: false } } }. Returns the full settings.
+         */
+        patch: operations["NotificationsController_updatePreferences_v1"];
         trace?: never;
     };
     "/api/v1/notifications/web-push/public-key": {
@@ -4534,6 +4558,57 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    NotificationsController_preferences_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    NotificationsController_updatePreferences_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    channels?: {
+                        inApp?: boolean;
+                        push?: boolean;
+                        email?: boolean;
+                    };
+                    categories?: {
+                        [key: string]: {
+                            inApp?: boolean;
+                            push?: boolean;
+                            email?: boolean;
+                        };
+                    };
+                };
+            };
+        };
         responses: {
             200: {
                 headers: {

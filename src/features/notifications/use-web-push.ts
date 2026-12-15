@@ -34,6 +34,9 @@ export function useWebPush() {
     () => false,
   );
   const [subscribed, setSubscribed] = useState(false);
+  const [permission, setPermission] = useState<NotificationPermission>(() =>
+    typeof Notification === 'undefined' ? 'default' : Notification.permission,
+  );
   const key = useQuery({
     queryKey: ['web-push-key'],
     staleTime: Infinity,
@@ -58,8 +61,9 @@ export function useWebPush() {
     mutationFn: async () => {
       const publicKey = key.data?.publicKey;
       if (!publicKey) throw new Error('not configured');
-      if ((await Notification.requestPermission()) !== 'granted')
-        throw new Error('denied');
+      const answer = await Notification.requestPermission();
+      setPermission(answer);
+      if (answer !== 'granted') throw new Error('denied');
       const registration = await navigator.serviceWorker.register('/sw.js');
       const subscription = await registration.pushManager.subscribe({
         userVisibleOnly: true,
@@ -81,6 +85,8 @@ export function useWebPush() {
   return {
     available: supported && Boolean(key.data?.publicKey),
     subscribed,
+    /** 'denied' means the user blocked notifications in browser settings. */
+    permission,
     enable,
   };
 }

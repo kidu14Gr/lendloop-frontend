@@ -17,6 +17,7 @@ import { usePathname, useRouter } from '@/i18n/navigation';
 import { useAuth } from '@/lib/auth/auth-provider';
 import { useErrorMessage } from '@/lib/api/use-error-message';
 import { useRatingSummary, useUpdateMe } from '../hooks';
+import { NotificationSettings } from '@/features/notifications/components/notification-settings';
 import { SecuritySection } from './security-section';
 
 export function ProfileView() {
@@ -88,24 +89,9 @@ export function ProfileView() {
             <option value="am">አማርኛ</option>
           </Select>
         </Field>
-        <label className="flex cursor-pointer items-center justify-between gap-4">
-          <span>
-            <span className="block font-medium">{t('email')}</span>
-            <span className="block text-sm text-muted-foreground">
-              {t('emailHint')}
-            </span>
-          </span>
-          <input
-            type="checkbox"
-            className="peer sr-only"
-            checked={me.emailNotifications}
-            onChange={(e) =>
-              update.mutate({ emailNotifications: e.target.checked })
-            }
-          />
-          <span className="relative h-7 w-12 shrink-0 rounded-full bg-muted transition-colors peer-checked:bg-primary peer-focus-visible:ring-4 peer-focus-visible:ring-ring/30 after:absolute after:top-1 after:left-1 after:size-5 after:rounded-full after:bg-background after:shadow after:transition-transform peer-checked:after:translate-x-5" />
-        </label>
       </section>
+
+      <NotificationSettings />
 
       <SecuritySection hasPassword={me.hasPassword} />
 
